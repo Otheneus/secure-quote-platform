@@ -16,7 +16,7 @@ from typing import Any
 
 from triage.context import RepoContext
 from triage.findings import Finding, group, load
-from triage.providers import ClaudeProvider, Provider, RulesProvider
+from triage.providers import ClaudeProvider, Provider, RulesProvider, ScannerProvider
 from triage.schema import Assessment, Fix
 from triage.verify import Verifier
 
@@ -27,6 +27,8 @@ _RANK = {"critical": 0, "high": 1, "medium": 2, "low": 3, "info": 4}
 def make_provider(name: str, root: Path) -> Provider:
     if name == "claude":
         return ClaudeProvider()
+    if name == "scanner":
+        return ScannerProvider()
     return RulesProvider(root)
 
 
@@ -254,7 +256,7 @@ def main(argv: list[str] | None = None) -> int:
         )
         p.add_argument("--runtime", action="append", default=[], help="image=runtime_probe.json")
         p.add_argument("--root", default=str(ROOT))
-        p.add_argument("--provider", choices=["rules", "claude"], default="rules")
+        p.add_argument("--provider", choices=["rules", "claude", "scanner"], default="rules")
 
     r = sub.add_parser("run")
     common(r)

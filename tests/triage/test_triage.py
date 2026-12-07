@@ -546,3 +546,13 @@ def test_codemod_patch_applies_to_crlf_file(tmp_path: Path) -> None:
     diff = RulesProvider(r).assert_codemod("app/m.py", 2)
     v = Verifier(r, runner=FakeRunner()).verify(Fix(kind="code_patch", summary="s", diff=diff), [b101()])
     assert v.status == "accepted", v.steps
+
+
+def test_scanner_provider_and_factory(ctx: RepoContext) -> None:
+    from triage.providers import ScannerProvider
+
+    g = {cli.group_key(x): x for x in group(trivy())}
+    a = ScannerProvider().assess(g["CVE-2025-0002@libssl3t64"], ctx.facts(g["CVE-2025-0002@libssl3t64"]))
+    assert (a.risk, a.actionable, a.fix.kind) == ("critical", True, "rebuild")
+    assert isinstance(cli.make_provider("scanner", ROOT), ScannerProvider)
+    assert isinstance(cli.make_provider("rules", ROOT), RulesProvider)

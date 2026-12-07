@@ -247,3 +247,21 @@ class ClaudeProvider:
             raise RuntimeError(f"no assessment (stop_reason={getattr(resp, 'stop_reason', None)})")
         out: Assessment = resp.parsed_output
         return out
+
+
+class ScannerProvider:
+    """No triage at all: trust the scanner label, act on high/critical. The 'before' baseline."""
+
+    name = "scanner"
+
+    def assess(self, grp: list[Finding], facts: dict[str, Any]) -> Assessment:
+        sev = facts["max_scanner_severity"]
+        return Assessment(
+            explanation=grp[0].title,
+            reachable="unknown",
+            risk=_RISK[sev],
+            actionable=sev in ("critical", "high"),
+            reasoning="scanner severity taken as-is",
+            fix=Fix(kind="rebuild" if facts["fix_available"] else "none", summary="as reported"),
+            confidence=0.5,
+        )
