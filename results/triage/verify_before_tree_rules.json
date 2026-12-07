@@ -1,0 +1,170 @@
+{
+ "provider": "rules",
+ "counts": {
+  "skipped": 4,
+  "accepted": 4
+ },
+ "pass_rate": 1.0,
+ "results": [
+  {
+   "group": "CVE-2026-76642@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "fix": "none",
+   "status": "skipped",
+   "reason": "no fix proposed",
+   "steps": []
+  },
+  {
+   "group": "CVE-2026-78408@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "fix": "none",
+   "status": "skipped",
+   "reason": "no fix proposed",
+   "steps": []
+  },
+  {
+   "group": "CVE-2026-78409@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "fix": "none",
+   "status": "skipped",
+   "reason": "no fix proposed",
+   "steps": []
+  },
+  {
+   "group": "CVE-2026-78410@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "fix": "none",
+   "status": "skipped",
+   "reason": "no fix proposed",
+   "steps": []
+  },
+  {
+   "group": "B101@app/rating/engine.py:24",
+   "fix": "code_patch",
+   "status": "accepted",
+   "reason": "tests, lint, types and re-scan passed",
+   "steps": [
+    {
+     "step": "apply",
+     "ok": true,
+     "detail": "code_patch"
+    },
+    {
+     "step": "ruff",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "step": "mypy",
+     "ok": true,
+     "detail": "Success: no issues found in 25 source files"
+    },
+    {
+     "step": "tests",
+     "ok": true,
+     "detail": "........................................................................ [ 88%]\n.........                                                                [100%]\n81 passed, 3 deselected in 3.28s"
+    },
+    {
+     "step": "rescan",
+     "ok": true,
+     "detail": "bandit B101 in app/rating/engine.py: 4 -> 3"
+    }
+   ]
+  },
+  {
+   "group": "B101@app/rating/engine.py:27",
+   "fix": "code_patch",
+   "status": "accepted",
+   "reason": "tests, lint, types and re-scan passed",
+   "steps": [
+    {
+     "step": "apply",
+     "ok": true,
+     "detail": "code_patch"
+    },
+    {
+     "step": "ruff",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "step": "mypy",
+     "ok": true,
+     "detail": "Success: no issues found in 25 source files"
+    },
+    {
+     "step": "tests",
+     "ok": true,
+     "detail": "........................................................................ [ 88%]\n.........                                                                [100%]\n81 passed, 3 deselected in 3.23s"
+    },
+    {
+     "step": "rescan",
+     "ok": true,
+     "detail": "bandit B101 in app/rating/engine.py: 4 -> 3"
+    }
+   ]
+  },
+  {
+   "group": "B101@app/rating/engine.py:31",
+   "fix": "code_patch",
+   "status": "accepted",
+   "reason": "tests, lint, types and re-scan passed",
+   "steps": [
+    {
+     "step": "apply",
+     "ok": true,
+     "detail": "code_patch"
+    },
+    {
+     "step": "ruff",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "step": "mypy",
+     "ok": true,
+     "detail": "Success: no issues found in 25 source files"
+    },
+    {
+     "step": "tests",
+     "ok": true,
+     "detail": "........................................................................ [ 88%]\n.........                                                                [100%]\n81 passed, 3 deselected in 3.23s"
+    },
+    {
+     "step": "rescan",
+     "ok": true,
+     "detail": "bandit B101 in app/rating/engine.py: 4 -> 3"
+    }
+   ]
+  },
+  {
+   "group": "B101@app/rating/engine.py:37",
+   "fix": "code_patch",
+   "status": "accepted",
+   "reason": "tests, lint, types and re-scan passed",
+   "steps": [
+    {
+     "step": "apply",
+     "ok": true,
+     "detail": "code_patch"
+    },
+    {
+     "step": "ruff",
+     "ok": true,
+     "detail": ""
+    },
+    {
+     "step": "mypy",
+     "ok": true,
+     "detail": "Success: no issues found in 25 source files"
+    },
+    {
+     "step": "tests",
+     "ok": true,
+     "detail": "........................................................................ [ 88%]\n.........                                                                [100%]\n81 passed, 3 deselected in 3.32s"
+    },
+    {
+     "step": "rescan",
+     "ok": true,
+     "detail": "bandit B101 in app/rating/engine.py: 4 -> 3"
+    }
+   ]
+  }
+ ]
+}

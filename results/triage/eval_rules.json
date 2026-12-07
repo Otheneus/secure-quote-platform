@@ -1,0 +1,1371 @@
+{
+ "provider": "rules",
+ "n": 50,
+ "failed": 0,
+ "actionable": {
+  "tp": 6,
+  "fp": 3,
+  "fn": 3,
+  "tn": 38,
+  "precision": 0.667,
+  "recall": 0.667,
+  "f1": 0.667
+ },
+ "risk_exact": 0.22,
+ "risk_within_one": 0.9,
+ "reachability_accuracy": 0.9,
+ "fix_kind_agreement": 0.42,
+ "usage": null,
+ "rows": [
+  {
+   "group": "CVE-2026-9538@libperl5.40,perl,perl-base,perl-modules-5.40",
+   "label": {
+    "group": "CVE-2026-9538@libperl5.40,perl,perl-base,perl-modules-5.40",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "perl Archive::Tar is never run by the API; DoS needs perl to parse an attacker tar."
+   },
+   "pred": {
+    "explanation": "CVE-2026-9538 in libperl5.40, perl, perl-base, perl-modules-5.40: perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libperl5.40, perl, perl-base, perl-modules-5.40 is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-119373@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119373@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "SQLite is not loaded in production (Postgres); FTS5 needs attacker-controlled SQL."
+   },
+   "pred": {
+    "explanation": "CVE-2026-119373 in libsqlite3-0, libsqlite3-dev: sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2025-69720@libncurses-dev,libncurses6,libncursesw6,libtinfo6,ncurses-base,ncurses-bin",
+   "label": {
+    "group": "CVE-2025-69720@libncurses-dev,libncurses6,libncursesw6,libtinfo6,ncurses-base,ncurses-bin",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "ncurses is only used by shells/terminal tools, not by the API; no fix released."
+   },
+   "pred": {
+    "explanation": "CVE-2025-69720 in libncurses-dev, libncurses6, libncursesw6, libtinfo6, ncurses-base, ncurses-bin: ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-16742@libsystemd0,libudev1",
+   "label": {
+    "group": "CVE-2026-16742@libsystemd0,libudev1",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "systemd-homed does not run in a container."
+   },
+   "pred": {
+    "explanation": "CVE-2026-16742 in libsystemd0, libudev1: systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-78410@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+   "label": {
+    "group": "CVE-2026-78410@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "Bug is in mount/X-mount handling; only libuuid1 from util-linux is loaded. Needs CAP_SYS_ADMIN the container lacks."
+   },
+   "pred": {
+    "explanation": "CVE-2026-78410 in bsdutils, libblkid-dev, libblkid1, liblastlog2-2, libmount-dev, libmount1, libsmartcols1, libuuid1, login, mount, util-linux, uuid-dev: util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "reachable": "yes",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-76642@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+   "label": {
+    "group": "CVE-2026-76642@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "Same: mount helper code path, never executed by the API; local privilege escalation at most."
+   },
+   "pred": {
+    "explanation": "CVE-2026-76642 in bsdutils, libblkid-dev, libblkid1, liblastlog2-2, libmount-dev, libmount1, libsmartcols1, libuuid1, login, mount, util-linux, uuid-dev: util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "reachable": "yes",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-119376@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119376@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "SQLite not used in production."
+   },
+   "pred": {
+    "explanation": "CVE-2026-119376 in libsqlite3-0, libsqlite3-dev: sqlite: sqlite: Denial of Service via stack exhaustion from chained COLLATE operators",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-119372@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119372@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "SQLite not used in production."
+   },
+   "pred": {
+    "explanation": "CVE-2026-119372 in libsqlite3-0, libsqlite3-dev: sqlite: sqlite: Denial of Service via use-after-free in full-text search",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-119371@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119371@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "SQLite not used in production."
+   },
+   "pred": {
+    "explanation": "CVE-2026-119371 in libsqlite3-0, libsqlite3-dev: sqlite: sqlite: Denial of Service via stack exhaustion from deeply nested Common Table Expressions",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-5704@tar",
+   "label": {
+    "group": "CVE-2026-5704@tar",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "tar is never invoked by the service."
+   },
+   "pred": {
+    "explanation": "CVE-2026-5704 in tar: tar: tar: Hidden file injection via crafted archives",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "tar is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2010-4756@libc-bin,libc-dev-bin,libc6,libc6-dev",
+   "label": {
+    "group": "CVE-2010-4756@libc-bin,libc-dev-bin,libc6,libc6-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "libc6 is loaded but the API never calls glob() on untrusted patterns (pathlib globbing is pure Python); disputed 2010 issue."
+   },
+   "pred": {
+    "explanation": "CVE-2010-4756 in libc-bin, libc-dev-bin, libc6, libc6-dev: glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2007-5686@login.defs,passwd",
+   "label": {
+    "group": "CVE-2007-5686@login.defs,passwd",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "btmp log permissions on a container with no login sessions."
+   },
+   "pred": {
+    "explanation": "CVE-2007-5686 in login.defs, passwd: initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-143060@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-143060@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "critical",
+    "rationale": "linux-libc-dev is kernel headers; the container runs the host kernel. Removed by the slim base."
+   },
+   "pred": {
+    "explanation": "CVE-2026-143060 in linux-libc-dev: kernel: kernel: ksmbd: Unauthorized file access via improper access control evaluation",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-6653@libxml2,libxml2-dev",
+   "label": {
+    "group": "CVE-2026-6653@libxml2,libxml2-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "critical",
+    "rationale": "libxml2 not used: no XML parsing, no lxml. Only in the full base."
+   },
+   "pred": {
+    "explanation": "CVE-2026-6653 in libxml2, libxml2-dev: libxml2: mingw-libxml2: libxml2: Denial of Service via crafted XML input due to use-after-free",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libxml2, libxml2-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-60002@openssh-client",
+   "label": {
+    "group": "CVE-2026-60002@openssh-client",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "critical",
+    "rationale": "ssh client never run. Only in the full base."
+   },
+   "pred": {
+    "explanation": "CVE-2026-60002 in openssh-client: openssh: OpenSSH: Use-after-free vulnerability during host key re-exchange on the client side",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "openssh-client is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-8458@curl,libcurl3t64-gnutls,libcurl4-openssl-dev,libcurl4t64",
+   "label": {
+    "group": "CVE-2026-8458@curl,libcurl3t64-gnutls,libcurl4-openssl-dev,libcurl4t64",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "libcurl not used (Python HTTP stack). Only in the full base."
+   },
+   "pred": {
+    "explanation": "CVE-2026-8458 in curl, libcurl3t64-gnutls, libcurl4-openssl-dev, libcurl4t64: curl: libcurl: Unauthorized connection reuse due to a logical error",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "curl, libcurl3t64-gnutls, libcurl4-openssl-dev, libcurl4t64 is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2021-3847@linux-libc-dev",
+   "label": {
+    "group": "CVE-2021-3847@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "CVE-2021-3847 in linux-libc-dev: kernel: low-privileged user privileges escalation",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-88806@libx11-6,libx11-data,libx11-dev",
+   "label": {
+    "group": "CVE-2026-88806@libx11-6,libx11-data,libx11-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "no X11 clients in an API container."
+   },
+   "pred": {
+    "explanation": "CVE-2026-88806 in libx11-6, libx11-data, libx11-dev: libX11: libX11: Heap-based buffer overflow via malicious X server",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libx11-6, libx11-data, libx11-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-117610@libexpat1,libexpat1-dev",
+   "label": {
+    "group": "CVE-2026-117610@libexpat1,libexpat1-dev",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "expat not loaded today, but it is the XML parser Python would use; cheap to drop with slim base."
+   },
+   "pred": {
+    "explanation": "CVE-2026-117610 in libexpat1, libexpat1-dev: expat: expat: Denial of Service via NULL pointer dereference in external entity parsing",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libexpat1, libexpat1-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-86143@libxml2,libxml2-dev",
+   "label": {
+    "group": "CVE-2026-86143@libxml2,libxml2-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "libxml2 not used."
+   },
+   "pred": {
+    "explanation": "CVE-2026-86143 in libxml2, libxml2-dev: libxml2: libxml2: Data integrity issues due to integer overflow in write callbacks",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libxml2, libxml2-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-46279@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-46279@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "CVE-2026-46279 in linux-libc-dev: kernel: mm/alloc_tag: clear codetag for pages allocated before page_ext initialization",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-137992@libexpat1,libexpat1-dev",
+   "label": {
+    "group": "CVE-2026-137992@libexpat1,libexpat1-dev",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "expat DoS, not loaded today; slim base removes it."
+   },
+   "pred": {
+    "explanation": "CVE-2026-137992 in libexpat1, libexpat1-dev: expat: expat: Denial of Service via duplicate XML attribute declarations",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libexpat1, libexpat1-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-59999@openssh-client",
+   "label": {
+    "group": "CVE-2026-59999@openssh-client",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "sshd is not installed or running."
+   },
+   "pred": {
+    "explanation": "CVE-2026-59999 in openssh-client: openssh: OpenSSH sshd: Security bypass due to incorrect handling of forwarding and tunneling options",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "openssh-client is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-140370@imagemagick,imagemagick-7-common,imagemagick-7.q16,libmagickcore-7-arch-config,libmagickcore-7-headers,libmagickcore-7.q16-10,libmagickcore-7.q16-10-extra,libmagickcore-7.q16-dev,libmagickcore-dev,libmagickwand-7-headers,libmagickwand-7.q16-10,libmagickwand-7.q16-dev,libmagickwand-dev",
+   "label": {
+    "group": "CVE-2026-140370@imagemagick,imagemagick-7-common,imagemagick-7.q16,libmagickcore-7-arch-config,libmagickcore-7-headers,libmagickcore-7.q16-10,libmagickcore-7.q16-10-extra,libmagickcore-7.q16-dev,libmagickcore-dev,libmagickwand-7-headers,libmagickwand-7.q16-10,libmagickwand-7.q16-dev,libmagickwand-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "ImageMagick never used: no file uploads or image handling."
+   },
+   "pred": {
+    "explanation": "CVE-2026-140370 in imagemagick, imagemagick-7-common, imagemagick-7.q16, libmagickcore-7-arch-config, libmagickcore-7-headers, libmagickcore-7.q16-10, libmagickcore-7.q16-10-extra, libmagickcore-7.q16-dev, libmagickcore-dev, libmagickwand-7-headers, libmagickwand-7.q16-10, libmagickwand-7.q16-dev, libmagickwand-dev: ImageMagick before 6.9.13-61 and 7.x before 7.1.2-36 contains a heap-b ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "imagemagick, imagemagick-7-common, imagemagick-7.q16, libmagickcore-7-arch-config, libmagickcore-7-headers, libmagickcore-7.q16-10, libmagickcore-7.q16-10-extra, libmagickcore-7.q16-dev, libmagickcore-dev, libmagickwand-7-headers, libmagickwand-7.q16-10, libmagickwand-7.q16-dev, libmagickwand-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2013-7445@linux-libc-dev",
+   "label": {
+    "group": "CVE-2013-7445@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "CVE-2013-7445 in linux-libc-dev: kernel: memory exhaustion via crafted Graphics Execution Manager (GEM) objects",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-111760@git,git-man",
+   "label": {
+    "group": "CVE-2026-111760@git,git-man",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "git is never run in the container."
+   },
+   "pred": {
+    "explanation": "CVE-2026-111760 in git, git-man: git: Git: Arbitrary code execution via unsafe submodule metadata during recursive clones",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "git, git-man is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-52490@libtiff-dev,libtiff6,libtiffxx6",
+   "label": {
+    "group": "CVE-2026-52490@libtiff-dev,libtiff6,libtiffxx6",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "libtiff tool option parsing, never used."
+   },
+   "pred": {
+    "explanation": "CVE-2026-52490 in libtiff-dev, libtiff6, libtiffxx6: libtiff: libtiff: Arbitrary code execution via process_command_opts() function",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libtiff-dev, libtiff6, libtiffxx6 is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-143240@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-143240@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only; the host kernel is what matters."
+   },
+   "pred": {
+    "explanation": "CVE-2026-143240 in linux-libc-dev: kernel: kernel: Denial of Service via unthrottled TCP receive queue processing",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-89675@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-89675@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "CVE-2026-89675 in linux-libc-dev: kernel: nfsd: fix UAF in async copy cancel and shutdown",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-127040@libgnutls-dane0t64,libgnutls-openssl27t64,libgnutls28-dev,libgnutls30t64",
+   "label": {
+    "group": "CVE-2026-127040@libgnutls-dane0t64,libgnutls-openssl27t64,libgnutls28-dev,libgnutls30t64",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "gnutls not used; Python and psycopg use OpenSSL."
+   },
+   "pred": {
+    "explanation": "CVE-2026-127040 in libgnutls-dane0t64, libgnutls-openssl27t64, libgnutls28-dev, libgnutls30t64: The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-139237@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-139237@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "CVE-2026-139237 in linux-libc-dev: kernel: kernel: ibmveth: Denial of service via sysfs use-after-free on probe failure",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-143299@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-143299@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "CVE-2026-143299 in linux-libc-dev: kernel: kernel: Denial of service via shared memory flag manipulation in virtio ring",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "linux-libc-dev is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-101725@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+   "label": {
+    "group": "CVE-2026-101725@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "MariaDB client library not used."
+   },
+   "pred": {
+    "explanation": "CVE-2026-101725 in libmariadb-dev, libmariadb-dev-compat, libmariadb3, mariadb-common: mysql: mysql: Denial of Service via the C API component",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-101614@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+   "label": {
+    "group": "CVE-2026-101614@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "MariaDB server component not present/used."
+   },
+   "pred": {
+    "explanation": "CVE-2026-101614 in libmariadb-dev, libmariadb-dev-compat, libmariadb3, mariadb-common: mysql: mysql: Denial of Service in InnoDB component",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2026-17084@libpython3.13-minimal,libpython3.13-stdlib,python3.13,python3.13-minimal",
+   "label": {
+    "group": "CVE-2026-17084@libpython3.13-minimal,libpython3.13-stdlib,python3.13,python3.13-minimal",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "Debian's system python3.13 is not the interpreter the app runs (/usr/local python 3.12)."
+   },
+   "pred": {
+    "explanation": "CVE-2026-17084 in libpython3.13-minimal, libpython3.13-stdlib, python3.13, python3.13-minimal: python: Python stringprep module: Incorrect domain name processing breaks IDNA interoperability",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2016-9804@libbluetooth-dev,libbluetooth3",
+   "label": {
+    "group": "CVE-2016-9804@libbluetooth-dev,libbluetooth3",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "low",
+    "rationale": "bluez unused."
+   },
+   "pred": {
+    "explanation": "CVE-2016-9804 in libbluetooth-dev, libbluetooth3: bluez: buffer overflow in commands_dump()",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2025-66862@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+   "label": {
+    "group": "CVE-2025-66862@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "low",
+    "rationale": "binutils only for building; never run."
+   },
+   "pred": {
+    "explanation": "CVE-2025-66862 in binutils, binutils-common, binutils-x86-64-linux-gnu, libbinutils, libctf-nobfd0, libctf0, libgprofng0, libsframe1: binutils: heap-based buffer over-read in gnu_special() in cplus-dem.c",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "CVE-2025-5244@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+   "label": {
+    "group": "CVE-2025-5244@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "low",
+    "rationale": "binutils only for building; never run."
+   },
+   "pred": {
+    "explanation": "CVE-2025-5244 in binutils, binutils-common, binutils-x86-64-linux-gnu, libbinutils, libctf-nobfd0, libctf0, libgprofng0, libsframe1: binutils: GNU Binutils ld elflink.c elf_gc_sweep memory corruption",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:376",
+   "label": {
+    "group": "AZU-0017@arm/main.json:376",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Secret without expiry: an expiry would break the app; rotation is the right control."
+   },
+   "pred": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:344",
+   "label": {
+    "group": "AZU-0017@arm/main.json:344",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Same as above."
+   },
+   "pred": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   }
+  },
+  {
+   "group": "AZU-0013@arm/main.json:308",
+   "label": {
+    "group": "AZU-0013@arm/main.json:308",
+    "risk": "high",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "iac_patch",
+    "scanner_severity": "critical",
+    "rationale": "Key Vault with DB credentials open to all networks; auth still needed, but private endpoint + deny is cheap."
+   },
+   "pred": {
+    "explanation": "AZU-0013: Key vault should have the network acl block specified. Network ACLs allow you to reduce your exposure to risk by limiting what can access your key vault.\n\nThe default action of the Network ACL should be set to deny for when IPs are not matched. Azure services can be allowed to bypass.\n Set a network ACL for the key vault",
+    "reachable": "yes",
+    "risk": "critical",
+    "actionable": true,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "iac_patch",
+     "summary": "Network ACLs allow you to reduce your exposure to risk by limiting what can access your key vault.\n\nThe default action of the Network ACL should be set to deny for when IPs are not matched. Azure serv",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   }
+  },
+  {
+   "group": "KSV-0110@helm/secure-quote/templates/deployment.yaml:4",
+   "label": {
+    "group": "KSV-0110@helm/secure-quote/templates/deployment.yaml:4",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "iac_patch",
+    "scanner_severity": "low",
+    "rationale": "Default namespace: cheap template fix."
+   },
+   "pred": {
+    "explanation": "KSV-0110: Workloads in the default namespace. Checks whether a workload is running in the default namespace. Set 'metadata.namespace' to a non-default namespace.",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Checks whether a workload is running in the default namespace. Set 'metadata.namespace' to a non-default namespace.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:328",
+   "label": {
+    "group": "AZU-0017@arm/main.json:328",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Secret expiry: see above."
+   },
+   "pred": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:359",
+   "label": {
+    "group": "AZU-0017@arm/main.json:359",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Secret expiry: see above."
+   },
+   "pred": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:37",
+   "label": {
+    "group": "B101@app/rating/engine.py:37",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "assert used for type narrowing after spec validation; -O drops it but no security check is lost. Cheap fix."
+   },
+   "pred": {
+    "explanation": "An `assert` is used for a runtime check; asserts are removed when Python runs with -O.",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": true,
+    "reasoning": "Used for type narrowing after spec validation, so -O would not skip a security check, but an explicit raise is clearer.",
+    "fix": {
+     "kind": "code_patch",
+     "summary": "Replace assert with an explicit check.",
+     "package": null,
+     "version": null,
+     "diff": "--- a/app/rating/engine.py\n+++ b/app/rating/engine.py\n@@ -34,7 +34,8 @@\n             xx = min(max(xx, f.clip[0]), f.clip[1])\n         v = (xx / f.ref) ** f.exponent\n     else:  # interp\n-        assert f.x is not None and f.y is not None  # noqa: S101\n+        if not (f.x is not None and f.y is not None):\n+            raise ValueError(\"invalid rating factor spec\")\n         xs, ys, xv = f.x, f.y, float(x)\n         if xv <= xs[0]:\n             v = ys[0]\n"
+    },
+    "confidence": 0.8
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:24",
+   "label": {
+    "group": "B101@app/rating/engine.py:24",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "Same."
+   },
+   "pred": {
+    "explanation": "An `assert` is used for a runtime check; asserts are removed when Python runs with -O.",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": true,
+    "reasoning": "Used for type narrowing after spec validation, so -O would not skip a security check, but an explicit raise is clearer.",
+    "fix": {
+     "kind": "code_patch",
+     "summary": "Replace assert with an explicit check.",
+     "package": null,
+     "version": null,
+     "diff": "--- a/app/rating/engine.py\n+++ b/app/rating/engine.py\n@@ -21,7 +21,8 @@\n def factor_value(f: Factor, x: Any) -> float:\n     \"\"\"Relativity of one factor for value x.\"\"\"\n     if f.type == \"lookup\":\n-        assert f.table is not None  # noqa: S101 - guaranteed by the spec validator\n+        if not (f.table is not None):\n+            raise ValueError(\"invalid rating factor spec\")\n         v = f.table.get(str(x), f.default)\n     elif f.type == \"band\":\n         assert f.edges is not None and f.factors is not None  # noqa: S101\n"
+    },
+    "confidence": 0.8
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:31",
+   "label": {
+    "group": "B101@app/rating/engine.py:31",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "Same."
+   },
+   "pred": {
+    "explanation": "An `assert` is used for a runtime check; asserts are removed when Python runs with -O.",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": true,
+    "reasoning": "Used for type narrowing after spec validation, so -O would not skip a security check, but an explicit raise is clearer.",
+    "fix": {
+     "kind": "code_patch",
+     "summary": "Replace assert with an explicit check.",
+     "package": null,
+     "version": null,
+     "diff": "--- a/app/rating/engine.py\n+++ b/app/rating/engine.py\n@@ -28,7 +28,8 @@\n         i = max(bisect.bisect_right(f.edges, float(x)) - 1, 0)\n         v = f.factors[i]\n     elif f.type == \"power\":\n-        assert f.exponent is not None  # noqa: S101\n+        if not (f.exponent is not None):\n+            raise ValueError(\"invalid rating factor spec\")\n         xx = float(x)\n         if f.clip:\n             xx = min(max(xx, f.clip[0]), f.clip[1])\n"
+    },
+    "confidence": 0.8
+   }
+  },
+  {
+   "group": "python:S9152@app/main.py:69",
+   "label": {
+    "group": "python:S9152@app/main.py:69",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "medium",
+    "rationale": "Pool/Redis not closed if shutdown raises; reliability, cheap try/finally."
+   },
+   "pred": {
+    "explanation": "python:S9152: Cleanup after this \"yield\" may be skipped on early exit.",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": true,
+    "reasoning": "Code finding in a app file.",
+    "fix": {
+     "kind": "none",
+     "summary": "Needs a code change; no safe automatic rewrite.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:27",
+   "label": {
+    "group": "B101@app/rating/engine.py:27",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "Same assert pattern."
+   },
+   "pred": {
+    "explanation": "An `assert` is used for a runtime check; asserts are removed when Python runs with -O.",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": true,
+    "reasoning": "Used for type narrowing after spec validation, so -O would not skip a security check, but an explicit raise is clearer.",
+    "fix": {
+     "kind": "code_patch",
+     "summary": "Replace assert with an explicit check.",
+     "package": null,
+     "version": null,
+     "diff": "--- a/app/rating/engine.py\n+++ b/app/rating/engine.py\n@@ -24,7 +24,8 @@\n         assert f.table is not None  # noqa: S101 - guaranteed by the spec validator\n         v = f.table.get(str(x), f.default)\n     elif f.type == \"band\":\n-        assert f.edges is not None and f.factors is not None  # noqa: S101\n+        if not (f.edges is not None and f.factors is not None):\n+            raise ValueError(\"invalid rating factor spec\")\n         i = max(bisect.bisect_right(f.edges, float(x)) - 1, 0)\n         v = f.factors[i]\n     elif f.type == \"power\":\n"
+    },
+    "confidence": 0.8
+   }
+  },
+  {
+   "group": "python:S8786@triage/providers.py:186",
+   "label": {
+    "group": "python:S8786@triage/providers.py:186",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "code_patch",
+    "scanner_severity": "medium",
+    "rationale": "Super-linear regex in a dev tool over our own source lines: not attacker-reachable. Fixed for hygiene."
+   },
+   "pred": {
+    "explanation": "python:S8786: Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": true,
+    "reasoning": "Code finding in a other file.",
+    "fix": {
+     "kind": "none",
+     "summary": "Needs a code change; no safe automatic rewrite.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  }
+ ]
+}

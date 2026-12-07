@@ -1,0 +1,1371 @@
+{
+ "provider": "scanner",
+ "n": 50,
+ "failed": 0,
+ "actionable": {
+  "tp": 3,
+  "fp": 21,
+  "fn": 6,
+  "tn": 20,
+  "precision": 0.125,
+  "recall": 0.333,
+  "f1": 0.182
+ },
+ "risk_exact": 0.18,
+ "risk_within_one": 0.32,
+ "reachability_accuracy": 0.0,
+ "fix_kind_agreement": 0.32,
+ "usage": null,
+ "rows": [
+  {
+   "group": "CVE-2026-9538@libperl5.40,perl,perl-base,perl-modules-5.40",
+   "label": {
+    "group": "CVE-2026-9538@libperl5.40,perl,perl-base,perl-modules-5.40",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "perl Archive::Tar is never run by the API; DoS needs perl to parse an attacker tar."
+   },
+   "pred": {
+    "explanation": "perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-119373@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119373@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "SQLite is not loaded in production (Postgres); FTS5 needs attacker-controlled SQL."
+   },
+   "pred": {
+    "explanation": "sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2025-69720@libncurses-dev,libncurses6,libncursesw6,libtinfo6,ncurses-base,ncurses-bin",
+   "label": {
+    "group": "CVE-2025-69720@libncurses-dev,libncurses6,libncursesw6,libtinfo6,ncurses-base,ncurses-bin",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "ncurses is only used by shells/terminal tools, not by the API; no fix released."
+   },
+   "pred": {
+    "explanation": "ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-16742@libsystemd0,libudev1",
+   "label": {
+    "group": "CVE-2026-16742@libsystemd0,libudev1",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "systemd-homed does not run in a container."
+   },
+   "pred": {
+    "explanation": "systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-78410@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+   "label": {
+    "group": "CVE-2026-78410@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "Bug is in mount/X-mount handling; only libuuid1 from util-linux is loaded. Needs CAP_SYS_ADMIN the container lacks."
+   },
+   "pred": {
+    "explanation": "util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-76642@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+   "label": {
+    "group": "CVE-2026-76642@bsdutils,libblkid-dev,libblkid1,liblastlog2-2,libmount-dev,libmount1,libsmartcols1,libuuid1,login,mount,util-linux,uuid-dev",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "high",
+    "rationale": "Same: mount helper code path, never executed by the API; local privilege escalation at most."
+   },
+   "pred": {
+    "explanation": "util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-119376@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119376@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "SQLite not used in production."
+   },
+   "pred": {
+    "explanation": "sqlite: sqlite: Denial of Service via stack exhaustion from chained COLLATE operators",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-119372@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119372@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "SQLite not used in production."
+   },
+   "pred": {
+    "explanation": "sqlite: sqlite: Denial of Service via use-after-free in full-text search",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-119371@libsqlite3-0,libsqlite3-dev",
+   "label": {
+    "group": "CVE-2026-119371@libsqlite3-0,libsqlite3-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "SQLite not used in production."
+   },
+   "pred": {
+    "explanation": "sqlite: sqlite: Denial of Service via stack exhaustion from deeply nested Common Table Expressions",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-5704@tar",
+   "label": {
+    "group": "CVE-2026-5704@tar",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "medium",
+    "rationale": "tar is never invoked by the service."
+   },
+   "pred": {
+    "explanation": "tar: tar: Hidden file injection via crafted archives",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2010-4756@libc-bin,libc-dev-bin,libc6,libc6-dev",
+   "label": {
+    "group": "CVE-2010-4756@libc-bin,libc-dev-bin,libc6,libc6-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "libc6 is loaded but the API never calls glob() on untrusted patterns (pathlib globbing is pure Python); disputed 2010 issue."
+   },
+   "pred": {
+    "explanation": "glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2007-5686@login.defs,passwd",
+   "label": {
+    "group": "CVE-2007-5686@login.defs,passwd",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "btmp log permissions on a container with no login sessions."
+   },
+   "pred": {
+    "explanation": "initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-143060@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-143060@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "critical",
+    "rationale": "linux-libc-dev is kernel headers; the container runs the host kernel. Removed by the slim base."
+   },
+   "pred": {
+    "explanation": "kernel: kernel: ksmbd: Unauthorized file access via improper access control evaluation",
+    "reachable": "unknown",
+    "risk": "critical",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-6653@libxml2,libxml2-dev",
+   "label": {
+    "group": "CVE-2026-6653@libxml2,libxml2-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "critical",
+    "rationale": "libxml2 not used: no XML parsing, no lxml. Only in the full base."
+   },
+   "pred": {
+    "explanation": "libxml2: mingw-libxml2: libxml2: Denial of Service via crafted XML input due to use-after-free",
+    "reachable": "unknown",
+    "risk": "critical",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-60002@openssh-client",
+   "label": {
+    "group": "CVE-2026-60002@openssh-client",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "critical",
+    "rationale": "ssh client never run. Only in the full base."
+   },
+   "pred": {
+    "explanation": "openssh: OpenSSH: Use-after-free vulnerability during host key re-exchange on the client side",
+    "reachable": "unknown",
+    "risk": "critical",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-8458@curl,libcurl3t64-gnutls,libcurl4-openssl-dev,libcurl4t64",
+   "label": {
+    "group": "CVE-2026-8458@curl,libcurl3t64-gnutls,libcurl4-openssl-dev,libcurl4t64",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "libcurl not used (Python HTTP stack). Only in the full base."
+   },
+   "pred": {
+    "explanation": "curl: libcurl: Unauthorized connection reuse due to a logical error",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2021-3847@linux-libc-dev",
+   "label": {
+    "group": "CVE-2021-3847@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "kernel: low-privileged user privileges escalation",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-88806@libx11-6,libx11-data,libx11-dev",
+   "label": {
+    "group": "CVE-2026-88806@libx11-6,libx11-data,libx11-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "no X11 clients in an API container."
+   },
+   "pred": {
+    "explanation": "libX11: libX11: Heap-based buffer overflow via malicious X server",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-117610@libexpat1,libexpat1-dev",
+   "label": {
+    "group": "CVE-2026-117610@libexpat1,libexpat1-dev",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "expat not loaded today, but it is the XML parser Python would use; cheap to drop with slim base."
+   },
+   "pred": {
+    "explanation": "expat: expat: Denial of Service via NULL pointer dereference in external entity parsing",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-86143@libxml2,libxml2-dev",
+   "label": {
+    "group": "CVE-2026-86143@libxml2,libxml2-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "libxml2 not used."
+   },
+   "pred": {
+    "explanation": "libxml2: libxml2: Data integrity issues due to integer overflow in write callbacks",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-46279@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-46279@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "kernel: mm/alloc_tag: clear codetag for pages allocated before page_ext initialization",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-137992@libexpat1,libexpat1-dev",
+   "label": {
+    "group": "CVE-2026-137992@libexpat1,libexpat1-dev",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "expat DoS, not loaded today; slim base removes it."
+   },
+   "pred": {
+    "explanation": "expat: expat: Denial of Service via duplicate XML attribute declarations",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-59999@openssh-client",
+   "label": {
+    "group": "CVE-2026-59999@openssh-client",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "sshd is not installed or running."
+   },
+   "pred": {
+    "explanation": "openssh: OpenSSH sshd: Security bypass due to incorrect handling of forwarding and tunneling options",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-140370@imagemagick,imagemagick-7-common,imagemagick-7.q16,libmagickcore-7-arch-config,libmagickcore-7-headers,libmagickcore-7.q16-10,libmagickcore-7.q16-10-extra,libmagickcore-7.q16-dev,libmagickcore-dev,libmagickwand-7-headers,libmagickwand-7.q16-10,libmagickwand-7.q16-dev,libmagickwand-dev",
+   "label": {
+    "group": "CVE-2026-140370@imagemagick,imagemagick-7-common,imagemagick-7.q16,libmagickcore-7-arch-config,libmagickcore-7-headers,libmagickcore-7.q16-10,libmagickcore-7.q16-10-extra,libmagickcore-7.q16-dev,libmagickcore-dev,libmagickwand-7-headers,libmagickwand-7.q16-10,libmagickwand-7.q16-dev,libmagickwand-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "ImageMagick never used: no file uploads or image handling."
+   },
+   "pred": {
+    "explanation": "ImageMagick before 6.9.13-61 and 7.x before 7.1.2-36 contains a heap-b ...",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2013-7445@linux-libc-dev",
+   "label": {
+    "group": "CVE-2013-7445@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "kernel: memory exhaustion via crafted Graphics Execution Manager (GEM) objects",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-111760@git,git-man",
+   "label": {
+    "group": "CVE-2026-111760@git,git-man",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "git is never run in the container."
+   },
+   "pred": {
+    "explanation": "git: Git: Arbitrary code execution via unsafe submodule metadata during recursive clones",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-52490@libtiff-dev,libtiff6,libtiffxx6",
+   "label": {
+    "group": "CVE-2026-52490@libtiff-dev,libtiff6,libtiffxx6",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "libtiff tool option parsing, never used."
+   },
+   "pred": {
+    "explanation": "libtiff: libtiff: Arbitrary code execution via process_command_opts() function",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-143240@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-143240@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only; the host kernel is what matters."
+   },
+   "pred": {
+    "explanation": "kernel: kernel: Denial of Service via unthrottled TCP receive queue processing",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-89675@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-89675@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "high",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "kernel: nfsd: fix UAF in async copy cancel and shutdown",
+    "reachable": "unknown",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-127040@libgnutls-dane0t64,libgnutls-openssl27t64,libgnutls28-dev,libgnutls30t64",
+   "label": {
+    "group": "CVE-2026-127040@libgnutls-dane0t64,libgnutls-openssl27t64,libgnutls28-dev,libgnutls30t64",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "gnutls not used; Python and psycopg use OpenSSL."
+   },
+   "pred": {
+    "explanation": "The RSA-PSK ClientKeyExchange handler in gnutls before 3.8.14 does not ...",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-139237@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-139237@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "kernel: kernel: ibmveth: Denial of service via sysfs use-after-free on probe failure",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-143299@linux-libc-dev",
+   "label": {
+    "group": "CVE-2026-143299@linux-libc-dev",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "kernel headers only."
+   },
+   "pred": {
+    "explanation": "kernel: kernel: Denial of service via shared memory flag manipulation in virtio ring",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-101725@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+   "label": {
+    "group": "CVE-2026-101725@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "MariaDB client library not used."
+   },
+   "pred": {
+    "explanation": "mysql: mysql: Denial of Service via the C API component",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-101614@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+   "label": {
+    "group": "CVE-2026-101614@libmariadb-dev,libmariadb-dev-compat,libmariadb3,mariadb-common",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "MariaDB server component not present/used."
+   },
+   "pred": {
+    "explanation": "mysql: mysql: Denial of Service in InnoDB component",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2026-17084@libpython3.13-minimal,libpython3.13-stdlib,python3.13,python3.13-minimal",
+   "label": {
+    "group": "CVE-2026-17084@libpython3.13-minimal,libpython3.13-stdlib,python3.13,python3.13-minimal",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "medium",
+    "rationale": "Debian's system python3.13 is not the interpreter the app runs (/usr/local python 3.12)."
+   },
+   "pred": {
+    "explanation": "python: Python stringprep module: Incorrect domain name processing breaks IDNA interoperability",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2016-9804@libbluetooth-dev,libbluetooth3",
+   "label": {
+    "group": "CVE-2016-9804@libbluetooth-dev,libbluetooth3",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "low",
+    "rationale": "bluez unused."
+   },
+   "pred": {
+    "explanation": "bluez: buffer overflow in commands_dump()",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2025-66862@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+   "label": {
+    "group": "CVE-2025-66862@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "low",
+    "rationale": "binutils only for building; never run."
+   },
+   "pred": {
+    "explanation": "binutils: heap-based buffer over-read in gnu_special() in cplus-dem.c",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "CVE-2025-5244@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+   "label": {
+    "group": "CVE-2025-5244@binutils,binutils-common,binutils-x86-64-linux-gnu,libbinutils,libctf-nobfd0,libctf0,libgprofng0,libsframe1",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "base_image",
+    "scanner_severity": "low",
+    "rationale": "binutils only for building; never run."
+   },
+   "pred": {
+    "explanation": "binutils: GNU Binutils ld elflink.c elf_gc_sweep memory corruption",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:376",
+   "label": {
+    "group": "AZU-0017@arm/main.json:376",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Secret without expiry: an expiry would break the app; rotation is the right control."
+   },
+   "pred": {
+    "explanation": "Key Vault Secret should have an expiration date set",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:344",
+   "label": {
+    "group": "AZU-0017@arm/main.json:344",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Same as above."
+   },
+   "pred": {
+    "explanation": "Key Vault Secret should have an expiration date set",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "AZU-0013@arm/main.json:308",
+   "label": {
+    "group": "AZU-0013@arm/main.json:308",
+    "risk": "high",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "iac_patch",
+    "scanner_severity": "critical",
+    "rationale": "Key Vault with DB credentials open to all networks; auth still needed, but private endpoint + deny is cheap."
+   },
+   "pred": {
+    "explanation": "Key vault should have the network acl block specified",
+    "reachable": "unknown",
+    "risk": "critical",
+    "actionable": true,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "KSV-0110@helm/secure-quote/templates/deployment.yaml:4",
+   "label": {
+    "group": "KSV-0110@helm/secure-quote/templates/deployment.yaml:4",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "iac_patch",
+    "scanner_severity": "low",
+    "rationale": "Default namespace: cheap template fix."
+   },
+   "pred": {
+    "explanation": "Workloads in the default namespace",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:328",
+   "label": {
+    "group": "AZU-0017@arm/main.json:328",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Secret expiry: see above."
+   },
+   "pred": {
+    "explanation": "Key Vault Secret should have an expiration date set",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "AZU-0017@arm/main.json:359",
+   "label": {
+    "group": "AZU-0017@arm/main.json:359",
+    "risk": "low",
+    "actionable": false,
+    "reachable": "yes",
+    "fix_kind": "none",
+    "scanner_severity": "low",
+    "rationale": "Secret expiry: see above."
+   },
+   "pred": {
+    "explanation": "Key Vault Secret should have an expiration date set",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:37",
+   "label": {
+    "group": "B101@app/rating/engine.py:37",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "assert used for type narrowing after spec validation; -O drops it but no security check is lost. Cheap fix."
+   },
+   "pred": {
+    "explanation": "assert_used: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:24",
+   "label": {
+    "group": "B101@app/rating/engine.py:24",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "Same."
+   },
+   "pred": {
+    "explanation": "assert_used: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:31",
+   "label": {
+    "group": "B101@app/rating/engine.py:31",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "Same."
+   },
+   "pred": {
+    "explanation": "assert_used: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "python:S9152@app/main.py:69",
+   "label": {
+    "group": "python:S9152@app/main.py:69",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "medium",
+    "rationale": "Pool/Redis not closed if shutdown raises; reliability, cheap try/finally."
+   },
+   "pred": {
+    "explanation": "Cleanup after this \"yield\" may be skipped on early exit.",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "B101@app/rating/engine.py:27",
+   "label": {
+    "group": "B101@app/rating/engine.py:27",
+    "risk": "low",
+    "actionable": true,
+    "reachable": "yes",
+    "fix_kind": "code_patch",
+    "scanner_severity": "low",
+    "rationale": "Same assert pattern."
+   },
+   "pred": {
+    "explanation": "assert_used: Use of assert detected. The enclosed code will be removed when compiling to optimised byte code.",
+    "reachable": "unknown",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  },
+  {
+   "group": "python:S8786@triage/providers.py:186",
+   "label": {
+    "group": "python:S8786@triage/providers.py:186",
+    "risk": "none",
+    "actionable": false,
+    "reachable": "no",
+    "fix_kind": "code_patch",
+    "scanner_severity": "medium",
+    "rationale": "Super-linear regex in a dev tool over our own source lines: not attacker-reachable. Fixed for hygiene."
+   },
+   "pred": {
+    "explanation": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+    "reachable": "unknown",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "scanner severity taken as-is",
+    "fix": {
+     "kind": "none",
+     "summary": "as reported",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.5
+   }
+  }
+ ]
+}

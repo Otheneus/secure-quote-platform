@@ -1,0 +1,9 @@
+{
+ "label": "local_cache_off",
+ "requests": 8719,
+ "failures": 0,
+ "rps": 145.9,
+ "p50_ms": 320.0,
+ "p95_ms": 430.0,
+ "p99_ms": 600.0
+}

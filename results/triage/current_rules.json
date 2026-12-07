@@ -1,0 +1,4014 @@
+{
+ "provider": "rules",
+ "seconds": 0.0,
+ "groups": [
+  {
+   "group": "CVE-2025-69720@libncursesw6,libtinfo6,ncurses-base,ncurses-bin",
+   "rule": "CVE-2025-69720",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 4,
+   "finding_ids": [
+    "a52de7f0baf8",
+    "bb4b301269c2",
+    "30074ff8c95a",
+    "9411f6e5ac09"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libncursesw6",
+     "libtinfo6",
+     "ncurses-base",
+     "ncurses-bin"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 4,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2025-69720 in libncursesw6, libtinfo6, ncurses-base, ncurses-bin: ncurses: ncurses: Buffer overflow vulnerability may lead to arbitrary code execution.",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119373@libsqlite3-0",
+   "rule": "CVE-2026-119373",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 1,
+   "finding_ids": [
+    "463a42d6b33f"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119373 in libsqlite3-0: sqlite: sqlite: Denial of service via heap-based buffer overflow in FTS5",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119374@libsqlite3-0",
+   "rule": "CVE-2026-119374",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 1,
+   "finding_ids": [
+    "79b986e9ec9f"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119374 in libsqlite3-0: sqlite: sqlite: Arbitrary code execution via corrupted FTS5 index",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119379@libsqlite3-0",
+   "rule": "CVE-2026-119379",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 1,
+   "finding_ids": [
+    "c503f1a8002e"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119379 in libsqlite3-0: sqlite: sqlite: Arbitrary code execution via crafted session changesets",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-16742@libsystemd0,libudev1",
+   "rule": "CVE-2026-16742",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 2,
+   "finding_ids": [
+    "2d886cca7f86",
+    "6d516bc60484"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsystemd0",
+     "libudev1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-16742 in libsystemd0, libudev1: systemd: systemd-homed: Local privilege escalation via missing home-record signature verification",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-54369@libacl1",
+   "rule": "CVE-2026-54369",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 1,
+   "finding_ids": [
+    "d408b9714fd9"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libacl1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-54369 in libacl1: acl: Symlink traversal privilege escalation via libacl functions",
+    "reachable": "no",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-76642@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "rule": "CVE-2026-76642",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 9,
+   "finding_ids": [
+    "3aeea0533487",
+    "b5688471d1a3",
+    "769bf65992d3",
+    "7a4762321109",
+    "27c3829f51d9",
+    "9eb030ee80d9",
+    "4fe94d4c19c0",
+    "ce3f4325d2b6",
+    "7bd01fb51ba6"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "bsdutils",
+     "libblkid1",
+     "liblastlog2-2",
+     "libmount1",
+     "libsmartcols1",
+     "libuuid1",
+     "login",
+     "mount",
+     "util-linux"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 9,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libuuid1"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-76642 in bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux: util-linux: util-linux: failed external mount helper still runs privileged X-mount post-hooks",
+    "reachable": "yes",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-78408@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "rule": "CVE-2026-78408",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 9,
+   "finding_ids": [
+    "19c9715372ad",
+    "f8f44d1ea0bb",
+    "f42944c3da4e",
+    "9b2ba393827e",
+    "e31a30b423c5",
+    "95d4299f053a",
+    "87d35a9bc730",
+    "5d4c189d8ad8",
+    "f5a7243e2612"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "bsdutils",
+     "libblkid1",
+     "liblastlog2-2",
+     "libmount1",
+     "libsmartcols1",
+     "libuuid1",
+     "login",
+     "mount",
+     "util-linux"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 9,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libuuid1"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-78408 in bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux: util-linux: util-linux: nsenter --join-cgroup leaks root cgroup migration authority",
+    "reachable": "yes",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-78409@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "rule": "CVE-2026-78409",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 9,
+   "finding_ids": [
+    "8967d2146ba9",
+    "74f4e833d075",
+    "a342e8b5743b",
+    "c84e951c1b4d",
+    "5c215425a8df",
+    "4db513cf4968",
+    "51ff83d760da",
+    "82e84d87e9d8",
+    "9dc3e391f026"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "bsdutils",
+     "libblkid1",
+     "liblastlog2-2",
+     "libmount1",
+     "libsmartcols1",
+     "libuuid1",
+     "login",
+     "mount",
+     "util-linux"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 9,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libuuid1"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-78409 in bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux: util-linux: util-linux: X-mount.subdir detached-tree resolution can escape via intermediate symlinks",
+    "reachable": "yes",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-78410@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "rule": "CVE-2026-78410",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 9,
+   "finding_ids": [
+    "30c46abbe7dd",
+    "55663729d2a9",
+    "759227c62d29",
+    "1cf2f2ee6be4",
+    "f4dbe3395ac1",
+    "eb5846ba2710",
+    "b61802509f31",
+    "86ff18887fe6",
+    "b1e2055d4065"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "bsdutils",
+     "libblkid1",
+     "liblastlog2-2",
+     "libmount1",
+     "libsmartcols1",
+     "libuuid1",
+     "login",
+     "mount",
+     "util-linux"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 9,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libuuid1"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-78410 in bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux: util-linux: util-linux: restricted bind mounts do not pin the source, allowing X-mount.owner/group/mode redirection",
+    "reachable": "yes",
+    "risk": "high",
+    "actionable": true,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-9538@perl-base",
+   "rule": "CVE-2026-9538",
+   "kind": "os-pkg",
+   "scanner_severity": "high",
+   "occurrences": 1,
+   "finding_ids": [
+    "b1b11753d62c"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "perl-base"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "high",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-9538 in perl-base: perl-Archive-Tar: perl-Archive-Tar: Denial of Service via crafted tar header with large entry size",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "perl-base is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-102010@gcc-14-base,libgcc-s1,libstdc++6",
+   "rule": "CVE-2026-102010",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 3,
+   "finding_ids": [
+    "f5cfea364b0a",
+    "c7c70611042f",
+    "a1bbbb42ff0a"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "gcc-14-base",
+     "libgcc-s1",
+     "libstdc++6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libgcc-s1",
+     "libstdc++6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-102010 in gcc-14-base, libgcc-s1, libstdc++6: gcc-toolset-15-gcc: gcc: gcc-toolset-16: gcc: Denial of Service via use-after-free in binary heap erase_if",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libgcc-s1, libstdc++6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-114690@gcc-14-base,libgcc-s1,libstdc++6",
+   "rule": "CVE-2026-114690",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 3,
+   "finding_ids": [
+    "a827fce926f8",
+    "5a1ec84fbaa9",
+    "bfcf5722f60d"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "gcc-14-base",
+     "libgcc-s1",
+     "libstdc++6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libgcc-s1",
+     "libstdc++6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-114690 in gcc-14-base, libgcc-s1, libstdc++6: gcc: Confirmed out-of-bounds read/write in libstdc++ parallel `std",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libgcc-s1, libstdc++6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-114691@gcc-14-base,libgcc-s1,libstdc++6",
+   "rule": "CVE-2026-114691",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 3,
+   "finding_ids": [
+    "5fb90a313be4",
+    "80e9aacda89f",
+    "06b4695fdbf7"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "gcc-14-base",
+     "libgcc-s1",
+     "libstdc++6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libgcc-s1",
+     "libstdc++6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-114691 in gcc-14-base, libgcc-s1, libstdc++6: gcc: Integer wrap in `std",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libgcc-s1, libstdc++6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-115455@gcc-14-base,libgcc-s1,libstdc++6",
+   "rule": "CVE-2026-115455",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 3,
+   "finding_ids": [
+    "9bbe44e847b3",
+    "2ee1f504973b",
+    "1cb9eb5908d0"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "gcc-14-base",
+     "libgcc-s1",
+     "libstdc++6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libgcc-s1",
+     "libstdc++6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-115455 in gcc-14-base, libgcc-s1, libstdc++6: gcc: Stack overflow in std::bitset on libstdc++",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libgcc-s1, libstdc++6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-115819@libc-bin,libc6",
+   "rule": "CVE-2026-115819",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 2,
+   "finding_ids": [
+    "f6f541ebbe2e",
+    "26c8898d204a"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-115819 in libc-bin, libc6: glibc: glibc: Memory corruption via out-of-bounds write in wide scanf functions",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119371@libsqlite3-0",
+   "rule": "CVE-2026-119371",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "0db259f50d3e"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119371 in libsqlite3-0: sqlite: sqlite: Denial of Service via stack exhaustion from deeply nested Common Table Expressions",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119372@libsqlite3-0",
+   "rule": "CVE-2026-119372",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "7a8cc3dc050d"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119372 in libsqlite3-0: sqlite: sqlite: Denial of Service via use-after-free in full-text search",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119375@libsqlite3-0",
+   "rule": "CVE-2026-119375",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "53e71cf54f2b"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119375 in libsqlite3-0: sqlite: sqlite: Information disclosure via undersized WAL page size",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119376@libsqlite3-0",
+   "rule": "CVE-2026-119376",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "00a60671809d"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119376 in libsqlite3-0: sqlite: sqlite: Denial of Service via stack exhaustion from chained COLLATE operators",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119378@libsqlite3-0",
+   "rule": "CVE-2026-119378",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "ab3e40479027"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119378 in libsqlite3-0: sqlite: sqlite: Denial of Service via use-after-free in R-Tree extension",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119591@libsqlite3-0",
+   "rule": "CVE-2026-119591",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "3283754856ca"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119591 in libsqlite3-0: sqlite: sqlite: Denial of Service via stack exhaustion in countOfViewOptimization()",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-121757@libc-bin,libc6",
+   "rule": "CVE-2026-121757",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 2,
+   "finding_ids": [
+    "d1833116b70c",
+    "cd5e55d5732c"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-121757 in libc-bin, libc6: glibc: glibc: Denial of Service via out-of-bounds read in CP949 character conversion",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-121758@libc-bin,libc6",
+   "rule": "CVE-2026-121758",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 2,
+   "finding_ids": [
+    "6da3d215e841",
+    "e703ce4069ee"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-121758 in libc-bin, libc6: glibc: glibc: Denial of Service via out-of-bounds read in ISO-2022-CN-EXT decoder",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-124024@libc-bin,libc6",
+   "rule": "CVE-2026-124024",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 2,
+   "finding_ids": [
+    "a07cced80822",
+    "d34e542782fb"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-124024 in libc-bin, libc6: Converting crafted input from UCS-4 to IBM1390 or IBM1399 character en ...",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-125709@gcc-14-base,libgcc-s1,libstdc++6",
+   "rule": "CVE-2026-125709",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 3,
+   "finding_ids": [
+    "a914f205e80c",
+    "360ba2246427",
+    "ed04f660e8f3"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "gcc-14-base",
+     "libgcc-s1",
+     "libstdc++6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libgcc-s1",
+     "libstdc++6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-125709 in gcc-14-base, libgcc-s1, libstdc++6: libstdc++: overflow leaves streambuf in inconsistent state on I/O error.",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libgcc-s1, libstdc++6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-15059@libsystemd0,libudev1",
+   "rule": "CVE-2026-15059",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 2,
+   "finding_ids": [
+    "ba8ddf013a58",
+    "b110ff34f45d"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsystemd0",
+     "libudev1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-15059 in libsystemd0, libudev1: systemd: systemd-oomd: Unprivileged users can terminate arbitrary processes via IPC API",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-15534@perl-base",
+   "rule": "CVE-2026-15534",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "e1f48db30bab"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "perl-base"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-15534 in perl-base: perl: Perl: Arbitrary code execution via out-of-bounds memory access in regular expression engine.",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "perl-base is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-18477@tar",
+   "rule": "CVE-2026-18477",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "1fc981caddfd"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "tar"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-18477 in tar: tar: tar: TOCTOU in incremental dumpdir 'X' rename handling allows restore path escape",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "tar is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-18508@tar",
+   "rule": "CVE-2026-18508",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "151f81797d20"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "tar"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-18508 in tar: tar: tar: --one-top-level hardlink targets not confined to top-level directory enabling arbitrary file overwrite",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "tar is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-3184@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "rule": "CVE-2026-3184",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 9,
+   "finding_ids": [
+    "7a125b03a993",
+    "63c22cb9a5e1",
+    "11b959e3da6f",
+    "153bfe5547f9",
+    "8aeb557fb14b",
+    "069240bc4860",
+    "7ae14ed1edeb",
+    "8fbf5b6b7bf7",
+    "d479433bc5ac"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "bsdutils",
+     "libblkid1",
+     "liblastlog2-2",
+     "libmount1",
+     "libsmartcols1",
+     "libuuid1",
+     "login",
+     "mount",
+     "util-linux"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 9,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libuuid1"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-3184 in bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux: util-linux: util-linux: Access control bypass due to improper hostname canonicalization",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-40558@perl-base",
+   "rule": "CVE-2026-40558",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "a64bfa2fc21d"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "perl-base"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-40558 in perl-base: Net::FTP versions before 3.17 for Perl connect the passive data channe ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "perl-base is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-42250@libbz2-1.0",
+   "rule": "CVE-2026-42250",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "86c3c01c9017"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libbz2-1.0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libbz2-1.0"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-42250 in libbz2-1.0: bzip2: bzip2: Denial of Service in bzip2recover via a specially crafted file",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libbz2-1.0 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-50812@libsqlite3-0",
+   "rule": "CVE-2026-50812",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "e481fe44b9ee"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-50812 in libsqlite3-0: sqlite: SQLite: Denial of Service via malformed changeset in Session Extension",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-50813@libsqlite3-0",
+   "rule": "CVE-2026-50813",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "3a6e007b8e47"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-50813 in libsqlite3-0: sqlite: SQLite: Information disclosure via Session Extension changeset merge path",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-54370@libacl1",
+   "rule": "CVE-2026-54370",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "97507eacfef8"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libacl1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-54370 in libacl1: acl: TOCTOU Symlink Traversal via getfacl/setfacl",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-54371@libattr1",
+   "rule": "CVE-2026-54371",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "7060bc54205c"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libattr1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-54371 in libattr1: attr: attr: Symlink Traversal Privilege Escalation via getfattr and setfattr",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-54411@libpam-modules,libpam-modules-bin,libpam-runtime,libpam0g",
+   "rule": "CVE-2026-54411",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 4,
+   "finding_ids": [
+    "b43420106a07",
+    "9bd5295bd0d7",
+    "a944b704eafc",
+    "f67a6d84addc"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libpam-modules",
+     "libpam-modules-bin",
+     "libpam-runtime",
+     "libpam0g"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 4,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-54411 in libpam-modules, libpam-modules-bin, libpam-runtime, libpam0g: linux-pam: Plaintext password recovery via timing discrepancy in pam_userdb module",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-5704@tar",
+   "rule": "CVE-2026-5704",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "21a6d16488f9"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "tar"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-5704 in tar: tar: tar: Hidden file injection via crafted archives",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "tar is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-82560@perl-base",
+   "rule": "CVE-2026-82560",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "9d0821991142"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "perl-base"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-82560 in perl-base: Pod::Text versions before 6.1.1 for Perl allow CPU and memory exhausti ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "perl-base is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-84243@libc-bin,libc6",
+   "rule": "CVE-2026-84243",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 2,
+   "finding_ids": [
+    "af9332e0e65b",
+    "a1918a5603f3"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-84243 in libc-bin, libc6: glibc: glibc: Arbitrary code execution via directory traversal in LANGUAGE environment variable",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-91094@dpkg",
+   "rule": "CVE-2026-91094",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 1,
+   "finding_ids": [
+    "73cb9722b440"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "dpkg"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-91094 in dpkg: A directory traversal bug was discovered when unpacking 3.0 (quilt) so ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "dpkg is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-95619@gcc-14-base,libgcc-s1,libstdc++6",
+   "rule": "CVE-2026-95619",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 3,
+   "finding_ids": [
+    "a8f003e65cd2",
+    "f9ca193b10ab",
+    "a0501bfb7713"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "gcc-14-base",
+     "libgcc-s1",
+     "libstdc++6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libgcc-s1",
+     "libstdc++6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-95619 in gcc-14-base, libgcc-s1, libstdc++6: gcc: libstdc++ integer overflow in `new` operator",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libgcc-s1, libstdc++6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-95690@libssl3t64,openssl,openssl-provider-legacy",
+   "rule": "CVE-2026-95690",
+   "kind": "os-pkg",
+   "scanner_severity": "medium",
+   "occurrences": 3,
+   "finding_ids": [
+    "7dfebf22f341",
+    "586833ae163d",
+    "e21b067176be"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libssl3t64",
+     "openssl",
+     "openssl-provider-legacy"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "medium",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libssl3t64"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-95690 in libssl3t64, openssl, openssl-provider-legacy: openssl: openssl: Denial of service via crafted out-of-sequence DTLS handshake fragments",
+    "reachable": "yes",
+    "risk": "medium",
+    "actionable": false,
+    "reasoning": "libssl3t64 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "AZU-0017@arm/main.json:397",
+   "rule": "AZU-0017",
+   "kind": "iac",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "bc3ca07ae999"
+   ],
+   "facts": {
+    "kind": "iac",
+    "tools": [
+     "trivy-config"
+    ],
+    "targets": [
+     "iac"
+    ],
+    "packages": [],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "file": "arm/main.json",
+    "line": 397,
+    "path_role": "infra"
+   },
+   "assessment": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   },
+   "error": null
+  },
+  {
+   "group": "AZU-0017@arm/main.json:413",
+   "rule": "AZU-0017",
+   "kind": "iac",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "ce485681f799"
+   ],
+   "facts": {
+    "kind": "iac",
+    "tools": [
+     "trivy-config"
+    ],
+    "targets": [
+     "iac"
+    ],
+    "packages": [],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "file": "arm/main.json",
+    "line": 413,
+    "path_role": "infra"
+   },
+   "assessment": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   },
+   "error": null
+  },
+  {
+   "group": "AZU-0017@arm/main.json:428",
+   "rule": "AZU-0017",
+   "kind": "iac",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "3cc1cbe655b7"
+   ],
+   "facts": {
+    "kind": "iac",
+    "tools": [
+     "trivy-config"
+    ],
+    "targets": [
+     "iac"
+    ],
+    "packages": [],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "file": "arm/main.json",
+    "line": 428,
+    "path_role": "infra"
+   },
+   "assessment": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   },
+   "error": null
+  },
+  {
+   "group": "AZU-0017@arm/main.json:445",
+   "rule": "AZU-0017",
+   "kind": "iac",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "734dd4c42bf0"
+   ],
+   "facts": {
+    "kind": "iac",
+    "tools": [
+     "trivy-config"
+    ],
+    "targets": [
+     "iac"
+    ],
+    "packages": [],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "file": "arm/main.json",
+    "line": 445,
+    "path_role": "infra"
+   },
+   "assessment": {
+    "explanation": "AZU-0017: Key Vault Secret should have an expiration date set. Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Infrastructure misconfiguration applies to every deployment.",
+    "fix": {
+     "kind": "none",
+     "summary": "Expiration Date is an optional Key Vault Secret behavior and is not set by default.\n\nSet when the resource will be become inactive.\n Set an expiry for secrets",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.6
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2005-2541@tar",
+   "rule": "CVE-2005-2541",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "8babb8392116"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "tar"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2005-2541 in tar: tar: does not properly warn the user when extracting setuid or setgid files",
+    "reachable": "no",
+    "risk": "none",
+    "actionable": false,
+    "reasoning": "tar is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2007-5686@login.defs,passwd",
+   "rule": "CVE-2007-5686",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "b09972317942",
+    "006409f3f30f"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "login.defs",
+     "passwd"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2007-5686 in login.defs, passwd: initscripts in rPath Linux 1 sets insecure permissions for the /var/lo ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2010-4756@libc-bin,libc6",
+   "rule": "CVE-2010-4756",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "b3d86be9defd",
+    "e1539b836bc7"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2010-4756 in libc-bin, libc6: glibc: glob implementation can cause excessive CPU and memory consumption due to crafted glob expressions",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2011-3374@apt,libapt-pkg7.0",
+   "rule": "CVE-2011-3374",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "24ea924e1cc4",
+    "e3b6fc8931d1"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "apt",
+     "libapt-pkg7.0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2011-3374 in apt, libapt-pkg7.0: It was found that apt-key in apt, all versions, do not correctly valid ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2011-4116@perl-base",
+   "rule": "CVE-2011-4116",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "b9c96dad1dac"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "perl-base"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2011-4116 in perl-base: perl: File:: Temp insecure temporary file handling",
+    "reachable": "no",
+    "risk": "none",
+    "actionable": false,
+    "reasoning": "perl-base is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2013-4392@libsystemd0,libudev1",
+   "rule": "CVE-2013-4392",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "9c8bc0e727b9",
+    "d3f5684c0065"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsystemd0",
+     "libudev1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2013-4392 in libsystemd0, libudev1: systemd: TOCTOU race condition when updating file permissions and SELinux security contexts",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2017-18018@coreutils",
+   "rule": "CVE-2017-18018",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "bef8a7a31239"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "coreutils"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2017-18018 in coreutils: coreutils: race condition vulnerability in chown and chgrp",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2018-20796@libc-bin,libc6",
+   "rule": "CVE-2018-20796",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "85348c8c1e26",
+    "20d2032f5b20"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2018-20796 in libc-bin, libc6: glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2019-1010022@libc-bin,libc6",
+   "rule": "CVE-2019-1010022",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "9acc821534b5",
+    "f47ea2e3ec00"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2019-1010022 in libc-bin, libc6: glibc: stack guard protection bypass",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2019-1010023@libc-bin,libc6",
+   "rule": "CVE-2019-1010023",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "fc84eca82c39",
+    "3ca15a7d5ed6"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2019-1010023 in libc-bin, libc6: glibc: running ldd on malicious ELF leads to code execution because of wrong size computation",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2019-1010024@libc-bin,libc6",
+   "rule": "CVE-2019-1010024",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "563e7ef21e21",
+    "79a5733ed907"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2019-1010024 in libc-bin, libc6: glibc: ASLR bypass using cache of thread stack and heap",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2019-1010025@libc-bin,libc6",
+   "rule": "CVE-2019-1010025",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "2524df58518b",
+    "4794fec1db85"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2019-1010025 in libc-bin, libc6: glibc: information disclosure of heap addresses of pthread_created thread",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2019-9192@libc-bin,libc6",
+   "rule": "CVE-2019-9192",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "33b29b838f8f",
+    "13af77c9bddd"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2019-9192 in libc-bin, libc6: glibc: uncontrolled recursion in function check_dst_limits_calc_pos_1 in posix/regexec.c",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2021-45346@libsqlite3-0",
+   "rule": "CVE-2021-45346",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "707d66ef6527"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2021-45346 in libsqlite3-0: sqlite: crafted SQL query allows a malicious user to obtain sensitive information",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2022-0563@bsdutils,libblkid1,liblastlog2-2,libmount1,libsmartcols1,libuuid1,login,mount,util-linux",
+   "rule": "CVE-2022-0563",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 9,
+   "finding_ids": [
+    "6e888118ddf5",
+    "a67d6643fda4",
+    "fceb1abc28a7",
+    "4564d0f4a4c1",
+    "f3c60882866c",
+    "0478c59e4f8a",
+    "f2774bc673c0",
+    "9b41bcb92c02",
+    "37578dfc7f7b"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "bsdutils",
+     "libblkid1",
+     "liblastlog2-2",
+     "libmount1",
+     "libsmartcols1",
+     "libuuid1",
+     "login",
+     "mount",
+     "util-linux"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 9,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libuuid1"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2022-0563 in bsdutils, libblkid1, liblastlog2-2, libmount1, libsmartcols1, libuuid1, login, mount, util-linux: util-linux: partial disclosure of arbitrary files in chfn and chsh when compiled with libreadline",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libuuid1 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2023-31437@libsystemd0,libudev1",
+   "rule": "CVE-2023-31437",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "c5c2fe667a63",
+    "ec43ce9a994f"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsystemd0",
+     "libudev1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2023-31437 in libsystemd0, libudev1: An issue was discovered in systemd 253. An attacker can modify a seale ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2023-31438@libsystemd0,libudev1",
+   "rule": "CVE-2023-31438",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "c7da04165d31",
+    "2fcc2c22da55"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsystemd0",
+     "libudev1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2023-31438 in libsystemd0, libudev1: An issue was discovered in systemd 253. An attacker can truncate a sea ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2023-31439@libsystemd0,libudev1",
+   "rule": "CVE-2023-31439",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "edbeab837c0f",
+    "c3318a1936d8"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsystemd0",
+     "libudev1"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2023-31439 in libsystemd0, libudev1: An issue was discovered in systemd 253. An attacker can modify the con ...",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2024-56433@login.defs,passwd",
+   "rule": "CVE-2024-56433",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "949f3977ce5f",
+    "6572017725c7"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "login.defs",
+     "passwd"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2024-56433 in login.defs, passwd: shadow-utils: Default subordinate ID configuration in /etc/login.defs could lead to compromise",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2025-5278@coreutils",
+   "rule": "CVE-2025-5278",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "2072d8b886ed"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "coreutils"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2025-5278 in coreutils: coreutils: Heap Buffer Under-Read in GNU Coreutils sort via Key Specification",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2025-6141@libncursesw6,libtinfo6,ncurses-base,ncurses-bin",
+   "rule": "CVE-2025-6141",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 4,
+   "finding_ids": [
+    "bc6036f6f2a7",
+    "dae9ae81367c",
+    "25df3ad0d7ef",
+    "86ee7798fc1a"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libncursesw6",
+     "libtinfo6",
+     "ncurses-base",
+     "ncurses-bin"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 4,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2025-6141 in libncursesw6, libtinfo6, ncurses-base, ncurses-bin: gnu-ncurses: ncurses Stack Buffer Overflow",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2025-70873@libsqlite3-0",
+   "rule": "CVE-2025-70873",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "6483691ac5fc"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2025-70873 in libsqlite3-0: sqlite: SQLite: Information Disclosure via Crafted ZIP File",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-100290@libc-bin,libc6",
+   "rule": "CVE-2026-100290",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "04ff0b20f2a8",
+    "c7e984da83da"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-100290 in libc-bin, libc6: glibc: glibc: Denial of Service via memory allocation failure during regular expression processing",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-102473@dash",
+   "rule": "CVE-2026-102473",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "795119ffc162"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "dash"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-102473 in dash: dash: dash: Super-polynomial backtracking in pmatch when libc fnmatch is disabled",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-102474@dash",
+   "rule": "CVE-2026-102474",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "36db67fa05f3"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "dash"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-102474 in dash: dash: dash: Heap out-of-bounds write in conv_escape via undersized Unicode escape reservation",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-115456@gcc-14-base,libgcc-s1,libstdc++6",
+   "rule": "CVE-2026-115456",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 3,
+   "finding_ids": [
+    "3e387a3c3280",
+    "f407136e6e9d",
+    "ee6b81bb86fe"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "gcc-14-base",
+     "libgcc-s1",
+     "libstdc++6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libgcc-s1",
+     "libstdc++6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-115456 in gcc-14-base, libgcc-s1, libstdc++6: gcc: Out-of-bounds read in std::from_chars",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libgcc-s1, libstdc++6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-119377@libsqlite3-0",
+   "rule": "CVE-2026-119377",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "d04699fc749d"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libsqlite3-0"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-119377 in libsqlite3-0: sqlite: sqlite: Authorization bypass via USING clause in JOIN queries",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-121481@libssl3t64,openssl,openssl-provider-legacy",
+   "rule": "CVE-2026-121481",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 3,
+   "finding_ids": [
+    "deda11df6cde",
+    "7f897baa8d8a",
+    "c7b36559cc7f"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libssl3t64",
+     "openssl",
+     "openssl-provider-legacy"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 3,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libssl3t64"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-121481 in libssl3t64, openssl, openssl-provider-legacy: openssl: openssl: Out-of-bounds write via integer overflow in EVP_EncodeBlock()",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libssl3t64 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-126765@libc-bin,libc6",
+   "rule": "CVE-2026-126765",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "e41e28fa65f5",
+    "705683c948c1"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libc-bin",
+     "libc6"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": [
+     "libc6"
+    ]
+   },
+   "assessment": {
+    "explanation": "CVE-2026-126765 in libc-bin, libc6: glibc: glibc: Denial of Service via double free in glob functions",
+    "reachable": "yes",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "libc6 is mapped into the running API process.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-137898@libpam-modules,libpam-modules-bin,libpam-runtime,libpam0g",
+   "rule": "CVE-2026-137898",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 4,
+   "finding_ids": [
+    "f2f2fb3c1169",
+    "be9f5af3ceba",
+    "f716a22663d6",
+    "52e96477caff"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "libpam-modules",
+     "libpam-modules-bin",
+     "libpam-runtime",
+     "libpam0g"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 4,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-137898 in libpam-modules, libpam-modules-bin, libpam-runtime, libpam0g: pam: Linux-PAM pam_econf local privilege escalation via relative \"(null)\" config directory from empty vendor directory handling",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-53910@diffutils",
+   "rule": "CVE-2026-53910",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "7b06ce565ae3"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "diffutils"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-53910 in diffutils: diffutils: heap\u2011based buffer overflow due to multiple signed integer overflows in line\u2011mapping calculations",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-56391@coreutils",
+   "rule": "CVE-2026-56391",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "d506704a544e"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "coreutils"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-56391 in coreutils: coreutils: GNU coreutils uniq: Denial of Service and information disclosure via out-of-bounds read with multibyte input",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "CVE-2026-56392@coreutils",
+   "rule": "CVE-2026-56392",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "10f18d76138a"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "coreutils"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "CVE-2026-56392 in coreutils: coreutils: GNU coreutils unexpand: Denial of Service via crafted tab stop values",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "TEMP-0290435-0B57B5@tar",
+   "rule": "TEMP-0290435-0B57B5",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "37688bd2d2c8"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "tar"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "TEMP-0290435-0B57B5 in tar: [tar's rmt command may have undesired side effects]",
+    "reachable": "no",
+    "risk": "none",
+    "actionable": false,
+    "reasoning": "tar is never executed or loaded by the API process (runtime probe).",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "TEMP-0517018-A83CE6@sysvinit-utils",
+   "rule": "TEMP-0517018-A83CE6",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "f530cf8dbd24"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "sysvinit-utils"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "TEMP-0517018-A83CE6 in sysvinit-utils: [sysvinit: no-root option in expert installer exposes locally exploitable security flaw]",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "TEMP-0628843-DBAD28@login.defs,passwd",
+   "rule": "TEMP-0628843-DBAD28",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 2,
+   "finding_ids": [
+    "e2b9c9491671",
+    "dad9c77cac36"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "login.defs",
+     "passwd"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 2,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "TEMP-0628843-DBAD28 in login.defs, passwd: [more related to CVE-2005-4890]",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  },
+  {
+   "group": "TEMP-0841856-B18BAF@bash",
+   "rule": "TEMP-0841856-B18BAF",
+   "kind": "os-pkg",
+   "scanner_severity": "low",
+   "occurrences": 1,
+   "finding_ids": [
+    "5abc3c6036d9"
+   ],
+   "facts": {
+    "kind": "os-pkg",
+    "tools": [
+     "trivy-image"
+    ],
+    "targets": [
+     "secure-quote-platform:local"
+    ],
+    "packages": [
+     "bash"
+    ],
+    "fix_available": false,
+    "fixed_versions": [],
+    "max_scanner_severity": "low",
+    "occurrences": 1,
+    "runtime_evidence": true,
+    "loaded_by_app_process": []
+   },
+   "assessment": {
+    "explanation": "TEMP-0841856-B18BAF in bash: [Privilege escalation possible to other user than root]",
+    "reachable": "no",
+    "risk": "low",
+    "actionable": false,
+    "reasoning": "Not loaded by the API process in the runtime probe; reachable only via a shell in the container.",
+    "fix": {
+     "kind": "none",
+     "summary": "No fixed package in the distribution yet; re-check on the next rebuild.",
+     "package": null,
+     "version": null,
+     "diff": null
+    },
+    "confidence": 0.7
+   },
+   "error": null
+  }
+ ],
+ "usage": null
+}
