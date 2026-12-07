@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 import importlib.metadata as md
 import json
-import subprocess  # nosec B404 - fixed argv, runs dpkg inside a throwaway container
+import subprocess  # nosec B404  (fixed argv only, see run())
 import sys
 
 BODIES = [

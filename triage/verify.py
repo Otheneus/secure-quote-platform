@@ -10,7 +10,7 @@ import difflib
 import json
 import re
 import shutil
-import subprocess
+import subprocess  # nosec B404
 import tempfile
 from collections.abc import Callable
 from dataclasses import dataclass, field
@@ -36,7 +36,7 @@ Runner = Callable[[list[str], Path], "subprocess.CompletedProcess[str]"]
 
 
 def run(cmd: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
-    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=False, timeout=1800)  # noqa: S603
+    return subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, check=False, timeout=1800)  # noqa: S603  # nosec B603
 
 
 @dataclass

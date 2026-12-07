@@ -66,9 +66,11 @@ async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     app.state.store = RedisStore(s.redis_url) if s.redis_url else MemoryStore()
     app.state.registry = RateRegistry()
     app.state.screener = SanctionsScreener.from_file(s.sanctions_file, s.sanctions_threshold)
-    yield
-    await app.state.store.close()
-    await app.state.engine.dispose()
+    try:
+        yield
+    finally:
+        await app.state.store.close()
+        await app.state.engine.dispose()
 
 
 def require_api_key(request: Request, x_api_key: Annotated[str | None, Header()] = None) -> None:

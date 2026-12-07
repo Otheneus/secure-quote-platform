@@ -21,20 +21,24 @@ RATES_DIR = Path(__file__).resolve().parents[2] / "rates"
 def factor_value(f: Factor, x: Any) -> float:
     """Relativity of one factor for value x."""
     if f.type == "lookup":
-        assert f.table is not None  # noqa: S101 - guaranteed by the spec validator
+        if not (f.table is not None):
+            raise ValueError("invalid rating factor spec")
         v = f.table.get(str(x), f.default)
     elif f.type == "band":
-        assert f.edges is not None and f.factors is not None  # noqa: S101
+        if not (f.edges is not None and f.factors is not None):
+            raise ValueError("invalid rating factor spec")
         i = max(bisect.bisect_right(f.edges, float(x)) - 1, 0)
         v = f.factors[i]
     elif f.type == "power":
-        assert f.exponent is not None  # noqa: S101
+        if not (f.exponent is not None):
+            raise ValueError("invalid rating factor spec")
         xx = float(x)
         if f.clip:
             xx = min(max(xx, f.clip[0]), f.clip[1])
         v = (xx / f.ref) ** f.exponent
     else:  # interp
-        assert f.x is not None and f.y is not None  # noqa: S101
+        if not (f.x is not None and f.y is not None):
+            raise ValueError("invalid rating factor spec")
         xs, ys, xv = f.x, f.y, float(x)
         if xv <= xs[0]:
             v = ys[0]

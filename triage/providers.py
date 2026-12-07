@@ -185,10 +185,11 @@ class RulesProvider:
             return None
         raw = src[line - 1]
         eol = "\r\n" if raw.endswith("\r\n") else "\n"
-        m = re.match(r"^(\s*)assert (.+?)(\s*#.*)?$", raw.rstrip("\r\n"))
-        if not m:
+        code = raw.rstrip("\r\n").split("#", 1)[0].rstrip()  # drop the trailing comment
+        ind = code[: len(code) - len(code.lstrip())]
+        if not code.lstrip().startswith("assert "):
             return None
-        ind, cond = m.group(1), m.group(2)
+        cond = code.lstrip()[len("assert ") :]
         new = src[:]
         new[line - 1 : line] = [
             f"{ind}if not ({cond}):{eol}",

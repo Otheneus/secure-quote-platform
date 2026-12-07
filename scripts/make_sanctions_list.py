@@ -123,7 +123,7 @@ OUT = Path(__file__).resolve().parents[1] / "data" / "sanctions_synthetic.csv"
 
 
 def main(out: Path = OUT, n: int = 5000) -> None:
-    rng = random.Random(20261207)  # noqa: S311 - not security relevant, reproducible fixture
+    rng = random.Random(20261207)  # noqa: S311  # nosec B311 (reproducible fixture, not security)
     seen: set[str] = set()
     while len(seen) < n:
         parts = [rng.choice(GIVEN)]
