@@ -1,0 +1,59 @@
+# Illustrative health (private medical) rate table. Hand-built, not fitted.
+product: health_individual
+version: '2026.1'
+currency: EUR
+effective_from: '2026-01-01'
+model:
+  id: manual-tariff
+  kind: hand-built
+frequency:
+  base: 0.9
+  factors:
+  - name: age
+    type: interp
+    variable: age
+    x: [18, 30, 40, 50, 60, 70, 85]
+    y: [0.55, 0.7, 0.9, 1.25, 1.8, 2.6, 3.4]
+  - name: smoker
+    type: lookup
+    variable: smoker
+    table: {'False': 1.0, 'True': 1.45}
+  - name: bmi
+    type: band
+    variable: bmi
+    edges: [0, 18.5, 25, 30, 35]
+    factors: [1.08, 1.0, 1.06, 1.2, 1.4]
+  - name: pre_existing_conditions
+    type: band
+    variable: pre_existing_conditions
+    edges: [0, 1, 2, 4]
+    factors: [1.0, 1.15, 1.35, 1.7]
+severity:
+  base: 1100.0
+  factors:
+  - name: plan
+    type: lookup
+    variable: plan
+    table: {bronze: 0.7, silver: 1.0, gold: 1.45}
+  - name: deductible
+    type: lookup
+    variable: deductible
+    table: {'0': 1.0, '250': 0.9, '500': 0.82, '1000': 0.7}
+  - name: region
+    type: lookup
+    variable: region
+    table: {north: 0.95, south: 0.97, east: 0.9, west: 1.0, capital: 1.2}
+paid_claim_ratio: 0.95
+large_loss_load: 1.03
+loadings:
+  expense_ratio: 0.15
+  profit_margin: 0.05
+  fixed_expense: 40.0
+discounts:
+- name: online
+  variable: channel
+  equals: online
+  pct: 0.04
+max_total_discount: 0.1
+min_premium: 200.0
+max_premium: 30000.0

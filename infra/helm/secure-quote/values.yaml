@@ -1,0 +1,41 @@
+image:
+  repository: secure-quote-platform
+  tag: local
+  pullPolicy: IfNotPresent
+
+replicaCount: 2
+
+# OpenShift assigns a random UID from the namespace range: leave runAsUser unset there.
+openshift: false
+route:
+  enabled: false
+  host: ""
+
+env:
+  SQP_ENV: prod
+  SQP_CACHE_TTL_S: "900"
+  WEB_CONCURRENCY: "1"
+
+# Secret with keys SQP_DATABASE_URL, SQP_REDIS_URL, SQP_API_KEYS.
+# Created outside the chart (sealed-secrets / External Secrets / `kubectl create secret`).
+existingSecret: sqp-secrets
+
+resources:
+  requests: {cpu: 250m, memory: 256Mi}
+  limits: {cpu: "1", memory: 512Mi}
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 70
+
+service:
+  port: 80
+
+networkPolicy:
+  enabled: true
+
+# dev only: in-cluster Postgres and Redis for kind/minikube smoke tests
+devDependencies:
+  enabled: false

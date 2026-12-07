@@ -1,0 +1,39 @@
+{{- if .Values.devDependencies.enabled }}
+# DEV ONLY (kind/minikube smoke test). Production uses Azure Database for PostgreSQL and Azure Cache for Redis.
+{{- range $name, $img := dict "postgres" "postgres:17-alpine" "redis" "redis:7-alpine" }}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $.Release.Name }}-{{ $name }}
+spec:
+  replicas: 1
+  selector: {matchLabels: {app: {{ $.Release.Name }}-{{ $name }}}}
+  template:
+    metadata: {labels: {app: {{ $.Release.Name }}-{{ $name }}}}
+    spec:
+      automountServiceAccountToken: false
+      securityContext: {seccompProfile: {type: RuntimeDefault}}
+      containers:
+        - name: {{ $name }}
+          image: {{ $img }}
+          {{- if eq $name "postgres" }}
+          env:
+            - {name: POSTGRES_USER, value: sqp}
+            - {name: POSTGRES_DB, value: sqp}
+            - name: POSTGRES_PASSWORD
+              valueFrom: {secretKeyRef: {name: sqp-dev-db, key: password}}
+          {{- end }}
+          securityContext: {allowPrivilegeEscalation: false}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 512Mi}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: {{ $.Release.Name }}-{{ $name }}}
+spec:
+  selector: {app: {{ $.Release.Name }}-{{ $name }}}
+  ports: [{port: {{ if eq $name "postgres" }}5432{{ else }}6379{{ end }}}]
+---
+{{- end }}
+{{- end }}

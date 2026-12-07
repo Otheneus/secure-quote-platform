@@ -1,0 +1,6 @@
+apiVersion: v2
+name: secure-quote
+description: secure-quote-platform API (Kubernetes / OpenShift)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"

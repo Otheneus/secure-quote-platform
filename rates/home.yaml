@@ -1,0 +1,65 @@
+# Illustrative home rate table. Hand-built relativities, not fitted to data:
+# the motor table is the one fitted on real claims (freMTPL2, see README).
+product: home_buildings_contents
+version: '2026.1'
+currency: EUR
+effective_from: '2026-01-01'
+model:
+  id: manual-tariff
+  kind: hand-built
+frequency:
+  base: 0.065
+  factors:
+  - name: property_type
+    type: lookup
+    variable: property_type
+    table: {house: 1.0, flat: 0.78, terraced: 0.92}
+  - name: construction
+    type: lookup
+    variable: construction
+    table: {brick: 1.0, concrete: 0.95, timber: 1.35}
+  - name: flood_zone
+    type: lookup
+    variable: flood_zone
+    table: {none: 1.0, low: 1.12, medium: 1.45, high: 2.1}
+  - name: claims_last_5y
+    type: band
+    variable: claims_last_5y
+    edges: [0, 1, 2, 3]
+    factors: [1.0, 1.3, 1.65, 2.2]
+  - name: postcode_zone
+    type: lookup
+    variable: postcode_zone
+    table: {'1': 0.85, '2': 0.95, '3': 1.0, '4': 1.12, '5': 1.3}
+severity:
+  base: 4200.0
+  factors:
+  - name: sum_insured
+    type: power
+    variable: sum_insured
+    exponent: 0.62
+    ref: 300000
+    clip: [50000, 3000000]
+  - name: year_built
+    type: band
+    variable: year_built
+    edges: [1800, 1920, 1960, 1990, 2010]
+    factors: [1.3, 1.18, 1.07, 1.0, 0.92]
+paid_claim_ratio: 0.92
+large_loss_load: 1.08
+loadings:
+  expense_ratio: 0.24
+  profit_margin: 0.06
+  fixed_expense: 25.0
+discounts:
+- name: monitored_alarm
+  variable: alarm
+  equals: monitored
+  pct: 0.07
+- name: online
+  variable: channel
+  equals: online
+  pct: 0.05
+max_total_discount: 0.15
+min_premium: 120.0
+max_premium: 25000.0

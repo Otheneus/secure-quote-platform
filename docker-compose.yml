@@ -1,0 +1,33 @@
+# Local stack: API + Postgres + Redis. `docker compose up --build`
+services:
+  api:
+    build: .
+    image: secure-quote-platform:local
+    ports: ["8000:8000"]
+    environment:
+      SQP_ENV: local
+      SQP_DATABASE_URL: postgresql+psycopg_async://sqp:${POSTGRES_PASSWORD:-sqp-local-only}@db:5432/sqp
+      SQP_REDIS_URL: redis://cache:6379/0
+      SQP_API_KEYS: ${SQP_API_KEYS:-}
+      SQP_CACHE_TTL_S: ${SQP_CACHE_TTL_S:-900}
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: ["no-new-privileges:true"]
+    cap_drop: [ALL]
+    depends_on:
+      db: {condition: service_healthy}
+      cache: {condition: service_started}
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: sqp
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-sqp-local-only}
+      POSTGRES_DB: sqp
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sqp"]
+      interval: 2s
+      retries: 30
+  cache:
+    image: redis:7-alpine
+    command: ["redis-server", "--save", "", "--appendonly", "no"]

@@ -1,0 +1,9 @@
+# Load-test override: API limited to 1 vCPU / 2 GiB (one Azure Container Apps replica),
+# velocity limit lifted because the test replays the same 200 customers thousands of times.
+services:
+  api:
+    cpus: 1.0
+    mem_limit: 2g
+    environment:
+      SQP_VELOCITY_LIMIT: "100000000"
+      WEB_CONCURRENCY: "2"

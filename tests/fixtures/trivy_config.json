@@ -1,0 +1,5 @@
+{"ArtifactName": "infra", "ArtifactType": "filesystem", "Results": [
+ {"Target": "arm/main.json", "Class": "config", "Misconfigurations": [
+  {"ID": "AZU-0013", "Title": "KV ACL", "Description": "default allow", "Resolution": "deny", "Severity": "CRITICAL", "Status": "FAIL", "CauseMetadata": {"StartLine": 301}},
+  {"ID": "AZU-0099", "Title": "ok", "Severity": "LOW", "Status": "PASS"},
+  {"ID": "AZU-0017", "Title": "expiry", "Description": "no expiry", "Severity": "LOW", "Status": "FAIL", "CauseMetadata": {}}]}]}
