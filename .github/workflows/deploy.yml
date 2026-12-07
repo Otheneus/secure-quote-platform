@@ -1,0 +1,36 @@
+# main -> Azure Container Apps. Login is OIDC (federated credential), no stored Azure secret.
+# Repo variables: AZURE_CLIENT_ID, AZURE_TENANT_ID, AZURE_SUBSCRIPTION_ID, AZURE_RG, AZURE_LOCATION.
+name: deploy
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.AZURE_CLIENT_ID != ''
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v5
+      - uses: azure/login@v2
+        with:
+          client-id: ${{ vars.AZURE_CLIENT_ID }}
+          tenant-id: ${{ vars.AZURE_TENANT_ID }}
+          subscription-id: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      - name: infra + image + app (one command)
+        run: scripts/azure_up.sh "${{ vars.AZURE_RG }}" "${{ vars.AZURE_LOCATION || 'westeurope' }}" | tee deploy.log
+      - name: merge-to-live time
+        run: |
+          merged=$(git log -1 --format=%ct)
+          url=$(grep -Eo 'https://[^ ]+' deploy.log | tail -1)
+          for _ in $(seq 60); do curl -sf "$url/readyz" >/dev/null && break; sleep 5; done
+          echo "merge_to_live_seconds=$(( $(date +%s) - merged ))" | tee -a "$GITHUB_STEP_SUMMARY"

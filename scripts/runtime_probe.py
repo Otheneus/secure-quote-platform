@@ -9,7 +9,7 @@ from __future__ import annotations
 import asyncio
 import importlib.metadata as md
 import json
-import subprocess  # nosec B404  (fixed argv only, see run())
+import subprocess  # nosec B404
 import sys
 
 BODIES = [
@@ -118,7 +118,7 @@ def main() -> None:
                 libs.add(parts[5])
     pkgs: set[str] = set()
     for lib in sorted(libs):
-        r = subprocess.run(["dpkg", "-S", lib], capture_output=True, text=True, check=False)  # noqa: S603,S607  # nosec
+        r = subprocess.run(["dpkg", "-S", lib], capture_output=True, text=True, check=False)  # noqa: S603,S607  # nosec B603 B607
         for line in r.stdout.splitlines():
             pkgs.update(p.strip().split(":")[0] for p in line.split(": ")[0].split(","))
     mods = {m.split(".")[0] for m in sys.modules}

@@ -1,0 +1,178 @@
+# Runs on every pull request and on main. Any job failing blocks the merge (set the jobs as
+# required checks in branch protection).
+name: ci
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  UV_FROZEN: "1"
+  PYTHON_VERSION: "3.12"
+
+jobs:
+  test:
+    name: lint, types, tests (coverage >= 85%)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --group dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      # integration tests start Postgres and Redis with Testcontainers (Docker is on the runner)
+      - run: uv run pytest -q --cov --cov-report=xml:coverage.xml --junitxml=pytest-junit.xml
+      - uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: |
+            coverage.xml
+            pytest-junit.xml
+
+  sonar:
+    name: SonarCloud (quality gate, coverage, hotspots)
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - uses: actions/download-artifact@v5
+        with:
+          name: coverage
+      - name: skip when SonarCloud is not configured
+        id: cfg
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: echo "enabled=$([ -n "$SONAR_TOKEN" ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+      - if: steps.cfg.outputs.enabled == 'true'
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        with:
+          args: >
+            -Dsonar.organization=${{ vars.SONAR_ORG }}
+            -Dsonar.host.url=https://sonarcloud.io
+
+  python-security:
+    name: Bandit + pip-audit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --group dev
+      - run: mkdir -p scans
+      # fails on any medium+ finding with medium+ confidence
+      - run: uv run bandit -c pyproject.toml -r app triage scripts -ll -ii -f json -o scans/bandit.json || (uv run bandit -c pyproject.toml -r app triage scripts -ll -ii; exit 1)
+      # what ships in the image (hash-pinned lock)
+      - run: uv run pip-audit -r requirements.lock --disable-pip --no-deps --strict -f json -o scans/pip_audit.json
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scans-python
+          path: scans/
+
+  trivy:
+    name: Trivy (image, dependencies, IaC)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - run: sudo -E bash scripts/install_trivy.sh
+      - run: docker build -t secure-quote-platform:${{ github.sha }} .
+      - run: mkdir -p scans
+      # JSON for the triage job (all severities), then the gate.
+      - run: |
+          trivy image -q --format json -o scans/trivy_image.json secure-quote-platform:${{ github.sha }}
+          trivy fs -q --scanners vuln --format json -o scans/trivy_fs.json .
+          trivy config -q --format json -o scans/trivy_config.json infra
+      # Gate: any HIGH/CRITICAL that has a fix (image + lockfiles), any HIGH/CRITICAL misconfiguration.
+      - run: trivy image -q --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 secure-quote-platform:${{ github.sha }}
+      - run: trivy fs -q --scanners vuln --ignore-unfixed --severity HIGH,CRITICAL --exit-code 1 .
+      - run: trivy config -q --severity HIGH,CRITICAL --exit-code 1 infra
+      - name: runtime evidence for triage (what the API process really loads)
+        if: always()
+        run: scripts/runtime_evidence.sh secure-quote-platform:${{ github.sha }} scans/runtime.json || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: scans-trivy
+          path: scans/
+
+  triage:
+    name: AI triage (report + verified fixes)
+    needs: [python-security, trivy]
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+      - run: uv sync --group dev --group triage
+      - run: sudo -E bash scripts/install_trivy.sh
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: scans-*
+          path: scans
+          merge-multiple: true
+      - name: triage
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          provider=rules; [ -n "$ANTHROPIC_API_KEY" ] && provider=claude
+          args=()
+          for f in trivy_image trivy_fs trivy_config; do [ -s scans/$f.json ] && args+=(--scan trivy:scans/$f.json); done
+          [ -s scans/bandit.json ] && args+=(--scan bandit:scans/bandit.json)
+          [ -s scans/pip_audit.json ] && args+=(--scan pip-audit:scans/pip_audit.json)
+          [ -s scans/runtime.json ] && args+=(--runtime secure-quote-platform:${{ github.sha }}=scans/runtime.json)
+          uv run python -m triage run --provider "$provider" "${args[@]}" --min-severity medium --out triage/report.json
+          uv run python -m triage verify "${args[@]}" --report triage/report.json --out triage/verify.json
+      - name: comment the report on the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "### Security triage"; echo; head -c 60000 triage/report.md; echo; echo '```json';
+            python3 -c "import json;d=json.load(open('triage/verify.json'));print(json.dumps({k:v for k,v in d.items() if k!='results'}))";
+            echo '```'; } > comment.md
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md --edit-last || \
+          gh pr comment ${{ github.event.pull_request.number }} --body-file comment.md
+      # Only fixes that passed lint + types + tests + re-scan become draft PRs; rejected ones stay in the report.
+      - name: open draft PRs for accepted fixes
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "sqp-triage-bot"; git config user.email "triage-bot@users.noreply.github.com"
+          for p in triage/fixes/*.patch; do
+            [ -e "$p" ] || break
+            b="triage/$(basename "$p" .patch | tr -c 'A-Za-z0-9._-' '-' | cut -c1-60)"
+            git checkout -q -B "$b" "${{ github.event.pull_request.head.sha }}"
+            git apply "$p" && git commit -qam "triage fix: $(basename "$p" .patch)" || continue
+            git push -qf origin "$b"
+            gh pr create --draft --base "${{ github.head_ref }}" --head "$b" \
+              --title "triage: $(basename "$p" .patch)" \
+              --body "Fix proposed by the triage tool. It passed ruff, mypy, pytest and a re-scan in CI (see triage/verify.json in the run artifacts). Review before merging." || true
+          done
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: triage
+          path: triage/

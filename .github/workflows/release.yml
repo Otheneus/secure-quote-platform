@@ -1,0 +1,29 @@
+# Tag vX.Y.Z -> build image, CycloneDX SBOMs (Python env + image), attach to the GitHub release.
+name: release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  sbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3.12"
+      - run: uv sync --group dev
+      - run: sudo -E bash scripts/install_trivy.sh
+      - run: docker build -t secure-quote-platform:${{ github.ref_name }} .
+      - run: |
+          mkdir -p dist
+          uv run cyclonedx-py requirements requirements.lock --of JSON -o dist/sbom-python.cdx.json
+          trivy image -q --format cyclonedx -o dist/sbom-image.cdx.json secure-quote-platform:${{ github.ref_name }}
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view "${{ github.ref_name }}" >/dev/null 2>&1 || gh release create "${{ github.ref_name }}" --generate-notes
+          gh release upload "${{ github.ref_name }}" dist/*.cdx.json --clobber

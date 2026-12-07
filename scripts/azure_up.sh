@@ -10,8 +10,8 @@ start=$(date +%s)
 
 az group create -n "$RG" -l "$LOC" -o none
 # secrets are generated here and only ever written to Key Vault (via the deployment)
-PGPW=$(openssl rand -base64 30 | tr -dc 'A-Za-z0-9' | head -c 32)Aa1
-APIKEY=$(openssl rand -hex 24)
+PGPW=${SQP_PG_PASSWORD:-$(openssl rand -base64 30 | tr -dc "A-Za-z0-9" | head -c 32)Aa1}
+APIKEY=${SQP_API_KEY:-$(openssl rand -hex 24)}
 
 echo "[1/3] infrastructure"
 az deployment group create -g "$RG" -f infra/bicep/main.bicep -n infra \
