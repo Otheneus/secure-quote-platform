@@ -49,7 +49,7 @@ jobs:
     env:
       # SonarQube Community 26.12.0.136340, pinned by digest; no account or secret needed
       SONARQUBE_IMAGE: sonarqube@sha256:94ee8e7807f7eabc591eb00000a71d6d4e13327e631a3af0cd9b8abe2d3d6be6
-      SQP_GATE_COVERAGE: "85"
+      SQP_GATE_COVERAGE: "99"
     steps:
       - uses: actions/checkout@v5
         with:
