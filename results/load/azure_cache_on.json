@@ -1,0 +1,9 @@
+{
+ "label": "azure_cache_on",
+ "requests": 18392,
+ "failures": 0,
+ "rps": 290.3,
+ "p50_ms": 120.0,
+ "p95_ms": 360.0,
+ "p99_ms": 540.0
+}

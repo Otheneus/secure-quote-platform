@@ -4,18 +4,18 @@ Insurance premium-quote API (motor, home, health) built for Azure, with a securi
 vulnerability-triage tool (Claude API or an offline rules baseline) that has to prove its fixes before anyone
 merges them.
 
-**Where it has actually run:** locally with Docker Compose (tests, load tests, scans, local SonarQube) and as a
-Helm chart on a local kind cluster. The Azure infrastructure is defined in Bicep and linted and scanned, but it
-**has not been deployed**. The Claude triage provider is built and unit-tested with a stubbed client but has
+**Where it has actually run:** locally with Docker Compose (tests, load tests, scans, local SonarQube), as a
+Helm chart on a local kind cluster, and on Azure: **deployed to Azure (Spain Central) for a short test on
+2026-12-31, measured, then deleted; not running now** (see [Azure](#azure)). The Claude triage provider is built and unit-tested with a stubbed client but has
 **not been run against the API**; every triage number below comes from the rules provider.
 
-Python 3.12 · FastAPI · PostgreSQL · Redis · Bicep for Azure Container Apps / ACR / Key Vault / App Insights (not deployed) ·
+Python 3.12 · FastAPI · PostgreSQL · Redis · Azure Container Apps / ACR / Key Vault / App Insights / PostgreSQL / Managed Redis (Bicep) ·
 Helm (OpenShift-ready) · GitHub Actions · SonarQube · Trivy · Bandit · pip-audit · CycloneDX · Claude API
 
 ## Numbers
 
 Everything below was measured on this repo; the raw output is in [`results/`](results). Rows marked
-**not run** need cloud credentials I did not use for this build; the command to produce them is given.
+**not run** have not been run yet; the command to produce them is given.
 
 ### API performance (Locust, 50 users, 60 s, API limited to 1 vCPU / 2 GB, 2 uvicorn workers)
 
@@ -23,11 +23,17 @@ Everything below was measured on this repo; the raw output is in [`results/`](re
 |---|---|---|---|---|---|---|---|
 | local Docker | Redis on | **440.4** | 100 ms | **190 ms** | 300 ms | 0 / 26,334 | 220 |
 | local Docker | Redis off | 145.9 | 320 ms | 430 ms | 600 ms | 0 / 8,719 | 8,769 |
-| Azure Container Apps | on / off | not run | | | | | |
+| Azure Container Apps (Spain Central), 1 replica | Redis on | **290.3** | 120 ms | **360 ms** | 540 ms | 0 / 18,392 | not measured |
+| Azure Container Apps (Spain Central), 1 replica | Redis off | 247.1 | 130 ms | 430 ms | 660 ms | 0 / 15,659 | not measured |
 
-The load mix repeats 200 distinct quote requests, so with the cache on almost every request is a Redis hit
-(3.0x throughput, p95 2.3x lower). Azure: `scripts/azure_up.sh <rg>` then
-`loadtest/compare_cache.sh` against the printed URL.
+The load mix repeats 200 distinct quote requests, so with the cache on almost every request is a Redis hit.
+Locally that gives 3.0x throughput and a 2.3x lower p95.
+
+**The Azure rows are not comparable with the local ones.** On Azure the load generator ran on a home PC over the
+internet (median 63.6 ms for `/healthz` alone), against one replica (1 vCPU / 2 GiB, 2 workers), PostgreSQL
+`Standard_D2ds_v5` and Azure Managed Redis B0. The network round trip dominates, so the cache gain there is small
+(+17% req/s, p95 -16%) and must not be read as the local 3.0x. Reproduce: `loadtest/azure_compare.sh <rg>`
+after `scripts/azure_up.sh`.
 
 ### Security: findings before vs after
 
@@ -91,8 +97,8 @@ provider was written by someone who had seen the data, so it is a strong baselin
 |---|---|
 | Local stack | `docker compose up --build` |
 | Kubernetes | `scripts/kind_smoke.sh`: Helm chart on kind, 2 pods as UID 10001 with read-only root FS, 401 without key, quote issued |
-| One-command Azure rebuild | `scripts/azure_up.sh <resource-group> [region]` (infra → image build, ACR or local Docker → Container App); `scripts/azure_down.sh`. Written, **not run**; runbook and cost: [docs/AZURE_DEPLOY.md](docs/AZURE_DEPLOY.md) |
-| Deploy time merge → live | **not run** (`deploy.yml` writes `merge_to_live_seconds` to the job summary) |
+| One-command Azure rebuild | `scripts/azure_up.sh <resource-group> [region]` (infra → image build, ACR or local Docker → Container App); `scripts/azure_down.sh`. Used for the 2026-12-31 deployment; the successful run took 650 s, but most of the infrastructure already existed from earlier attempts, so that is **not** a from-scratch time. Runbook: [docs/AZURE_DEPLOY.md](docs/AZURE_DEPLOY.md) |
+| Deploy time merge → live | **not run**: `deploy.yml` (GitHub OIDC) has never deployed anything; the Azure test was deployed by hand with `azure_up.sh`. It would write `merge_to_live_seconds` to the job summary |
 
 ## What is in here
 
@@ -128,15 +134,29 @@ quote gets no premium and does not reveal which list entry matched. Repeat reque
 (`cached: true`). Other routes: `GET /v1/quotes/{id}`, `GET /v1/products`, `/healthz`, `/readyz`.
 OpenAPI at `/docs` (off when `SQP_ENV=prod`).
 
-## Azure (defined in Bicep, not deployed)
+## Azure
 
-The Azure environment exists as code only: `bicep lint` is clean and Trivy scans it (see Security), but no
-deployment has been made, so nothing here has been measured on Azure. How a short test deployment would be run, and what it
-would cost: [docs/AZURE_DEPLOY.md](docs/AZURE_DEPLOY.md).
+Deployed to Azure (Spain Central) for a short test on 2026-12-31 with `scripts/azure_up.sh`, measured, then
+deleted; not running now. Checked on the live deployment:
+- `/readyz` reported the database and cache ok.
+- `/docs` returned 404 (off in prod).
+- `/v1/products` returned 401 without a key and 200 with one.
+- All four Container App secrets were Key Vault references.
+- PostgreSQL 17 had public access disabled.
+- A quote `POST` returned 201, the repeat 200 with `cached: true`, and the read-back 200.
+
+What it took on an Azure for Students subscription, and the fixes that went into the template, are in
+[docs/AZURE_DEPLOY.md](docs/AZURE_DEPLOY.md). In short:
+- A region policy allowed only five regions.
+- Capacity was missing for some SKUs.
+- The Redis API version had to change.
+- PostgreSQL ran on `Standard_D2ds_v5`, because the burstable sizes failed to allocate.
+- The image was built locally and pushed, because `az acr build` failed.
 
 `infra/bicep/main.bicep`: Log Analytics + Application Insights, user-assigned managed identity, ACR (admin
 user off, AcrPull for the identity), VNet with app / db / private-endpoint subnets, PostgreSQL Flexible Server
-17 on the private VNet with TLS required, Azure Managed Redis (TLS), Key Vault (RBAC, purge protection, no
+17 on the private VNet with TLS required, Azure Managed Redis (TLS only, **public endpoint** protected by its
+access key; it is not on the VNet), Key Vault (RBAC, purge protection, no
 public network access, private endpoint), and the Container App. The app gets its database URL, Redis URL,
 API keys and App Insights connection string as Key Vault references read with the managed identity: no
 secret is in the image, the repo or the app settings.
@@ -157,7 +177,7 @@ overall code, and it was shown to fail on that PR with a temporary 99% coverage 
 85%. The triage job uses the **rules provider** in CI (no `ANTHROPIC_API_KEY` is set), so the Claude provider has
 still not run; on PR #1 it reported 5 actionable issues, all with no fix released yet, so no fix was tried and no
 draft PR was opened. CycloneDX SBOMs are uploaded as artifacts on every PR. `deploy.yml` skips itself because no
-Azure credentials are configured.
+Azure credentials are configured in GitHub (the Azure test deployment was run by hand).
 
 CycloneDX SBOMs (Python environment and full image) are built on every PR (artifacts) and `release.yml`
 attaches them to every GitHub release.

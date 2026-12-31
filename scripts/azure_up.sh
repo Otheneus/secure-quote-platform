@@ -6,6 +6,7 @@
 #   SQP_ACR_SKU=Basic                       Basic | Standard
 #   SQP_BUILD=auto                          auto: try `az acr build`, fall back to local docker build + push
 #                                           acr | local: force one of them
+#   SQP_PG_SKU=Standard_B1ms SQP_PG_TIER=Burstable   try Standard_B2s, or Standard_D2ds_v5 + GeneralPurpose, if out of capacity
 #   SQP_PG_PASSWORD / SQP_API_KEY           reuse existing secrets on a redeploy (otherwise new random ones)
 # Needs: `az login` done, Owner (or Contributor + User Access Administrator) on the subscription,
 # and Docker for the local build fallback.
@@ -16,6 +17,8 @@ MINR=${SQP_MIN_REPLICAS:-1}
 MAXR=${SQP_MAX_REPLICAS:-2}
 ACR_SKU=${SQP_ACR_SKU:-Basic}
 BUILD=${SQP_BUILD:-auto}
+PG_SKU=${SQP_PG_SKU:-Standard_B1ms}
+PG_TIER=${SQP_PG_TIER:-Burstable}
 TAG=$(git rev-parse --short HEAD)
 IMG=secure-quote-platform:$TAG
 start=$(date +%s)
@@ -38,7 +41,7 @@ APIKEY=${SQP_API_KEY:-$(openssl rand -hex 24)}
 # network access, so it cannot be read back from here) and the Postgres password for a redeploy.
 mkdir -p ~/.sqp-azure && chmod 700 ~/.sqp-azure
 (umask 077; printf 'SQP_API_KEY=%s\nSQP_PG_PASSWORD=%s\n' "$APIKEY" "$PGPW" > ~/.sqp-azure/"$RG".env)
-P=(postgresPassword="$PGPW" apiKeys="$APIKEY" minReplicas="$MINR" maxReplicas="$MAXR" acrSku="$ACR_SKU")
+P=(postgresPassword="$PGPW" apiKeys="$APIKEY" minReplicas="$MINR" maxReplicas="$MAXR" acrSku="$ACR_SKU" pgSku="$PG_SKU" pgTier="$PG_TIER")
 
 echo "[1/4] validate (catches policy denials and SKUs a region or subscription refuses)"
 az deployment group validate -g "$RG" -f infra/bicep/main.bicep -p "${P[@]}" -o none

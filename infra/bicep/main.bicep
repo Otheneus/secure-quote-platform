@@ -33,6 +33,12 @@ param maxReplicas int = 10
 @allowed(['Basic', 'Standard'])
 param acrSku string = 'Basic'
 
+@description('PostgreSQL compute size. Small sizes can be out of capacity in a region.')
+param pgSku string = 'Standard_B1ms'
+
+@allowed(['Burstable', 'GeneralPurpose'])
+param pgTier string = 'Burstable'
+
 var suffix = uniqueString(resourceGroup().id)
 var tags = { app: 'secure-quote-platform' }
 var deployApp = !empty(image)
@@ -128,7 +134,7 @@ resource pg 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: '${name}-pg-${suffix}'
   location: location
   tags: tags
-  sku: { name: 'Standard_B1ms', tier: 'Burstable' }
+  sku: { name: pgSku, tier: pgTier }
   properties: {
     version: '17'
     administratorLogin: 'sqpadmin'
@@ -157,16 +163,16 @@ resource pgTls 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2024-08
   properties: { value: 'on', source: 'user-override' }
 }
 
-// ---------- Azure Managed Redis (TLS only) ----------
-resource redis 'Microsoft.Cache/redisEnterprise@2025-04-01' = {
+// ---------- Azure Managed Redis (TLS only; public endpoint protected by the access key, not on the VNet) ----------
+resource redis 'Microsoft.Cache/redisEnterprise@2025-07-01' = {
   name: '${name}-redis-${suffix}'
   location: location
   tags: tags
   sku: { name: 'Balanced_B0' }
-  properties: { minimumTlsVersion: '1.2' }
+  properties: { minimumTlsVersion: '1.2', publicNetworkAccess: 'Enabled' }
 }
 
-resource redisDb 'Microsoft.Cache/redisEnterprise/databases@2025-04-01' = {
+resource redisDb 'Microsoft.Cache/redisEnterprise/databases@2025-07-01' = {
   parent: redis
   name: 'default'
   properties: {
