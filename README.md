@@ -91,7 +91,7 @@ provider was written by someone who had seen the data, so it is a strong baselin
 |---|---|
 | Local stack | `docker compose up --build` |
 | Kubernetes | `scripts/kind_smoke.sh`: Helm chart on kind, 2 pods as UID 10001 with read-only root FS, 401 without key, quote issued |
-| One-command Azure rebuild | `scripts/azure_up.sh <resource-group>` (infra → ACR build → Container App); `scripts/azure_down.sh`. Written, **not run** |
+| One-command Azure rebuild | `scripts/azure_up.sh <resource-group> [region]` (infra → image build, ACR or local Docker → Container App); `scripts/azure_down.sh`. Written, **not run**; runbook and cost: [docs/AZURE_DEPLOY.md](docs/AZURE_DEPLOY.md) |
 | Deploy time merge → live | **not run** (`deploy.yml` writes `merge_to_live_seconds` to the job summary) |
 
 ## What is in here
@@ -131,7 +131,8 @@ OpenAPI at `/docs` (off when `SQP_ENV=prod`).
 ## Azure (defined in Bicep, not deployed)
 
 The Azure environment exists as code only: `bicep lint` is clean and Trivy scans it (see Security), but no
-deployment has been made, so nothing here has been measured on Azure.
+deployment has been made, so nothing here has been measured on Azure. How a short test deployment would be run, and what it
+would cost: [docs/AZURE_DEPLOY.md](docs/AZURE_DEPLOY.md).
 
 `infra/bicep/main.bicep`: Log Analytics + Application Insights, user-assigned managed identity, ACR (admin
 user off, AcrPull for the identity), VNet with app / db / private-endpoint subnets, PostgreSQL Flexible Server
