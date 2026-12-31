@@ -1,9 +1,15 @@
 # secure-quote-platform
 
-Insurance premium-quote API (motor, home, health) on Azure, with a security and quality pipeline and an
-AI vulnerability-triage tool that has to prove its fixes before anyone merges them.
+Insurance premium-quote API (motor, home, health) built for Azure, with a security and quality pipeline and a
+vulnerability-triage tool (Claude API or an offline rules baseline) that has to prove its fixes before anyone
+merges them.
 
-Python 3.12 · FastAPI · PostgreSQL · Redis · Azure Container Apps / ACR / Key Vault / App Insights · Bicep ·
+**Where it has actually run:** locally with Docker Compose (tests, load tests, scans, local SonarQube) and as a
+Helm chart on a local kind cluster. The Azure infrastructure is defined in Bicep and linted and scanned, but it
+**has not been deployed**. The Claude triage provider is built and unit-tested with a stubbed client but has
+**not been run against the API**; every triage number below comes from the rules provider.
+
+Python 3.12 · FastAPI · PostgreSQL · Redis · Bicep for Azure Container Apps / ACR / Key Vault / App Insights (not deployed) ·
 Helm (OpenShift-ready) · GitHub Actions · SonarQube · Trivy · Bandit · pip-audit · CycloneDX · Claude API
 
 ## Numbers
@@ -85,7 +91,7 @@ provider was written by someone who had seen the data, so it is a strong baselin
 |---|---|
 | Local stack | `docker compose up --build` |
 | Kubernetes | `scripts/kind_smoke.sh`: Helm chart on kind, 2 pods as UID 10001 with read-only root FS, 401 without key, quote issued |
-| One-command Azure rebuild | `scripts/azure_up.sh <resource-group>` (infra → ACR build → Container App); `scripts/azure_down.sh` |
+| One-command Azure rebuild | `scripts/azure_up.sh <resource-group>` (infra → ACR build → Container App); `scripts/azure_down.sh`. Written, **not run** |
 | Deploy time merge → live | **not run** (`deploy.yml` writes `merge_to_live_seconds` to the job summary) |
 
 ## What is in here
@@ -122,7 +128,10 @@ quote gets no premium and does not reveal which list entry matched. Repeat reque
 (`cached: true`). Other routes: `GET /v1/quotes/{id}`, `GET /v1/products`, `/healthz`, `/readyz`.
 OpenAPI at `/docs` (off when `SQP_ENV=prod`).
 
-## Azure
+## Azure (defined in Bicep, not deployed)
+
+The Azure environment exists as code only: `bicep lint` is clean and Trivy scans it (see Security), but no
+deployment has been made, so nothing here has been measured on Azure.
 
 `infra/bicep/main.bicep`: Log Analytics + Application Insights, user-assigned managed identity, ACR (admin
 user off, AcrPull for the identity), VNet with app / db / private-endpoint subnets, PostgreSQL Flexible Server
@@ -141,6 +150,10 @@ secret is in the image, the repo or the app settings.
 | Trivy image / fs / config | any fixable HIGH or CRITICAL in the image or lockfiles; any HIGH or CRITICAL misconfiguration |
 | triage | (report only) comments the triage report, verifies proposed fixes, opens draft PRs only for accepted ones |
 
+So far on GitHub: the SonarCloud job skips its scan because no `SONAR_TOKEN` is set (the quality gate result
+above is from a local SonarQube), the triage job only runs on pull requests and has not run yet, and `deploy.yml`
+skips itself because no Azure credentials are configured.
+
 `release.yml` attaches CycloneDX SBOMs (Python environment and full image) to every GitHub release.
 Local copies: [`results/sbom/`](results/sbom).
 
@@ -156,9 +169,9 @@ python -m triage eval   --scan ... --labels evalset/labels.jsonl --provider clau
 2. **Context**: for each group it collects facts: is the package in the image or dev-only, is it imported, does the
    API process load it (from `scripts/runtime_evidence.sh`, which runs the image against real Postgres and Redis and
    maps `/proc/self/maps` to Debian packages), is a fix available, the code around a finding.
-3. **Assess**: Claude gets the findings and facts and returns a structured `Assessment` (plain-language
+3. **Assess**: with `--provider claude`, Claude gets the findings and facts and returns a structured `Assessment` (plain-language
    explanation, reachable, risk in context, actionable, fix with a diff or version). The rules provider is the
-   offline baseline; the scanner provider is "no triage".
+   offline baseline (the one measured in this README); the scanner provider is "no triage".
 4. **Verify**: each fix is applied to a scratch copy and must pass ruff, mypy, pytest and a re-scan by the scanner
    that found it (the count of that finding must go down). Otherwise it is `rejected`. Suppressions always go to a human.
 
