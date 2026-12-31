@@ -81,7 +81,7 @@ provider was written by someone who had seen the data, so it is a strong baselin
 |---|---|
 | Tests | **85** passed (unit, httpx API, Testcontainers Postgres + Redis, triage) |
 | Coverage (`app` + `triage`, branch) | **98.0%** pytest-cov; 92.6% in SonarQube, which also counts `scripts/` (gate 85%) |
-| SonarQube quality gate | **Passed** (local SonarQube 26.12 community; SonarCloud runs in CI when `SONAR_TOKEN` is set) |
+| SonarQube quality gate | **Passed**: SonarQube 26.12 Community started inside the CI job on every PR (also runs locally with `scripts/sonar_local.sh`); gate on overall code |
 | Lint / types | ruff clean, mypy `--strict` clean |
 | Rating parity with mini-hx | 500 / 500 premiums identical |
 
@@ -146,16 +146,21 @@ secret is in the image, the repo or the app settings.
 | Job | Fails the PR when |
 |---|---|
 | ruff, mypy, pytest + Testcontainers | any lint / type error, any test failure, coverage < 85% |
-| SonarCloud | quality gate fails (coverage on new code, hotspots, new issues) |
+| SonarQube (throwaway server in the job, no account) | gate on overall code fails: coverage < 85%, reliability / security / maintainability / hotspot-review rating worse than A, duplication > 3% |
 | Bandit, pip-audit | any medium+ Bandit issue; any known vuln in the shipped lockfile |
 | Trivy image / fs / config | any fixable HIGH or CRITICAL in the image or lockfiles; any HIGH or CRITICAL misconfiguration |
 | triage | (report only) comments the triage report, verifies proposed fixes, opens draft PRs only for accepted ones |
 
-So far on GitHub: the SonarCloud job skips its scan because no `SONAR_TOKEN` is set (the quality gate result
-above is from a local SonarQube), the triage job only runs on pull requests and has not run yet, and `deploy.yml`
-skips itself because no Azure credentials are configured.
+What has actually run on GitHub (first on [PR #1](https://github.com/Otheneus/secure-quote-platform/pull/1)):
+every job above. SonarQube runs a fresh server inside the job, so there is no "new code" history; the gate is on
+overall code, and it was shown to fail on that PR with a temporary 99% coverage threshold before being set back to
+85%. The triage job uses the **rules provider** in CI (no `ANTHROPIC_API_KEY` is set), so the Claude provider has
+still not run; on PR #1 it reported 5 actionable issues, all with no fix released yet, so no fix was tried and no
+draft PR was opened. CycloneDX SBOMs are uploaded as artifacts on every PR. `deploy.yml` skips itself because no
+Azure credentials are configured.
 
-`release.yml` attaches CycloneDX SBOMs (Python environment and full image) to every GitHub release.
+CycloneDX SBOMs (Python environment and full image) are built on every PR (artifacts) and `release.yml`
+attaches them to every GitHub release.
 Local copies: [`results/sbom/`](results/sbom).
 
 ## The triage tool
