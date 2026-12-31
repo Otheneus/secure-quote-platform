@@ -16,3 +16,6 @@ results/load/*_stats_history.csv
 results/load/*_failures.csv
 results/load/*_exceptions.csv
 .env
+triage-out/
+sonar/
+sbom/
