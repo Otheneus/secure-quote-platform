@@ -1,5 +1,6 @@
 // secure-quote-platform on Azure: everything in one resource group.
-// Deploy: scripts/azure_up.sh (creates the group, deploys, builds the image in ACR, deploys the app).
+// Deploy: scripts/azure_up.sh (creates the group, deploys, builds and pushes the image, deploys the app).
+// Region = the resource group's location (azure_up.sh takes it as an argument).
 targetScope = 'resourceGroup'
 
 @description('Short name used as a prefix for all resources (lowercase letters/digits).')
@@ -20,8 +21,23 @@ param postgresPassword string
 @description('Comma-separated API keys for X-API-Key. Stored only in Key Vault.')
 param apiKeys string
 
+@description('Container App replicas. 0 = scale to zero when idle (cold start on the first request).')
+@minValue(0)
+@maxValue(10)
 param minReplicas int = 1
+@minValue(1)
+@maxValue(10)
 param maxReplicas int = 10
+
+@description('Registry SKU. Basic is enough for one image and managed-identity pull; Standard adds storage and throughput.')
+@allowed(['Basic', 'Standard'])
+param acrSku string = 'Basic'
+
+@description('PostgreSQL compute size. Small sizes can be out of capacity in a region.')
+param pgSku string = 'Standard_B1ms'
+
+@allowed(['Burstable', 'GeneralPurpose'])
+param pgTier string = 'Burstable'
 
 var suffix = uniqueString(resourceGroup().id)
 var tags = { app: 'secure-quote-platform' }
@@ -59,7 +75,7 @@ resource acr 'Microsoft.ContainerRegistry/registries@2023-07-01' = {
   name: '${name}acr${suffix}'
   location: location
   tags: tags
-  sku: { name: 'Standard' }
+  sku: { name: acrSku }
   properties: { adminUserEnabled: false }
 }
 
@@ -118,7 +134,7 @@ resource pg 'Microsoft.DBforPostgreSQL/flexibleServers@2024-08-01' = {
   name: '${name}-pg-${suffix}'
   location: location
   tags: tags
-  sku: { name: 'Standard_B1ms', tier: 'Burstable' }
+  sku: { name: pgSku, tier: pgTier }
   properties: {
     version: '17'
     administratorLogin: 'sqpadmin'
@@ -147,16 +163,16 @@ resource pgTls 'Microsoft.DBforPostgreSQL/flexibleServers/configurations@2024-08
   properties: { value: 'on', source: 'user-override' }
 }
 
-// ---------- Azure Managed Redis (TLS only) ----------
-resource redis 'Microsoft.Cache/redisEnterprise@2025-04-01' = {
+// ---------- Azure Managed Redis (TLS only; public endpoint protected by the access key, not on the VNet) ----------
+resource redis 'Microsoft.Cache/redisEnterprise@2025-07-01' = {
   name: '${name}-redis-${suffix}'
   location: location
   tags: tags
   sku: { name: 'Balanced_B0' }
-  properties: { minimumTlsVersion: '1.2' }
+  properties: { minimumTlsVersion: '1.2', publicNetworkAccess: 'Enabled' }
 }
 
-resource redisDb 'Microsoft.Cache/redisEnterprise/databases@2025-04-01' = {
+resource redisDb 'Microsoft.Cache/redisEnterprise/databases@2025-07-01' = {
   parent: redis
   name: 'default'
   properties: {
